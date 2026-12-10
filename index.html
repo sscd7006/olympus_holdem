@@ -305,6 +305,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .ttlr{list-style:none;margin:0 0 20px;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px}
 .ttlr li{background:rgba(255,255,255,.05);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.5;color:#d8cfbd;word-break:keep-all}.ttlr b{color:#9fd6ff}
 .ttlgo{width:100%;max-width:320px;min-height:54px;font-size:20px!important;animation:bob 1.6s ease-in-out infinite}
+.ttlsv{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ttlsvi{width:100%;background:rgba(108,196,255,.1);border:1px solid #6cc4ff;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:#d9efff}.ttlsvi b{color:#9fd6ff;font-size:13px}
+.ttlnew{width:100%;max-width:320px;background:transparent!important;color:#cbbfa6!important;border-color:#6b5a40!important}.ttlnew.warn{color:#ffb4a4!important;border-color:#c8371e!important}
 .ttlh{margin-top:12px;font-size:12.5px;color:#9b937f}.ttlby{margin-top:18px;padding-top:12px;border-top:1px solid rgba(214,191,134,.25);font-size:13.5px;color:#d6bf86;letter-spacing:.3px}.ttlh b{color:#d6bf86}
 .tip{position:fixed;z-index:40;max-width:270px;background:#14100c;color:#f1ecdf;border:1px solid #d6bf86;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.5;white-space:pre-line;word-break:keep-all;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .tip.on{opacity:1;transform:none}.tip::first-line{color:#ffd86a;font-weight:900}
@@ -337,6 +340,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <li><b>마나와 스킬</b> · 판을 이기면 마나가 차고, 마나로 스킬을 씁니다. 신을 이기면 그 신의 스킬을 빼앗습니다.</li>
 <li><b>패시브</b> · 시작할 때 하나를 고릅니다. 강한 만큼 부작용도 있어요.</li>
 </ul>
+<div class="ttlsv" id="ttlSave" style="display:none"><div class="ttlsvi" id="ttlSaveInfo"></div><button class="btn next ttlgo" id="ttlCont">이어하기</button><button class="btn ttlnew" id="ttlNew">처음부터</button></div>
 <button class="btn next ttlgo" id="ttlGo">게임 시작</button>
 <div class="ttlh">처음이라면 오른쪽 위 <b>족보</b> 버튼으로 홀덤 족보를 확인할 수 있어요.</div>
 <div class="ttlby">제작자 : 김동구</div>
@@ -621,18 +625,21 @@ function put(p,a){a=Math.max(0,Math.min(a,p.chips));p.chips-=a;p.bet+=a;p.total+
 function later(fn,ms){clearTimeout(timer);timer=setTimeout(fn,ms)}
 function log(t,hl){const d=document.createElement('div');d.textContent=t;if(hl)d.className='hl';const L=$('log');L.prepend(d);while(L.children.length>80)L.lastChild.remove()}
 
-function initGame(){
+function initGame(noIntro){
   clearTimeout(timer);if(dlg){clearInterval(dlg.typing);dlg=null;$('talk').classList.remove('on')}$('pv').classList.remove('on');$('ov').classList.remove('on');$('log').innerHTML='';
   P=[{name:'나',human:true,chips:RULES.startChips,hand:[],bet:0,total:0,mana:0,manaMax:MANA_MAX}];
   const E=ENEMIES[level];$('scene').classList.remove('bz','drunk','chm','wx-storm','wx-wave');$('scene').className=$('scene').className.replace(/\bst-\S+/g,'').trim();if(E.scene)$('scene').classList.add('st-'+E.scene);reviveUsed=false;P.push({name:E.name,human:false,hand:[],bet:0,total:0,mana:0,manaMax:E.manaMax||MANA_MAX,manaGain:E.manaGain||1,interest:0,serious:false,wrath:0,tilt:0,grudge:0,phase:0,rage:0,berserkNow:false,berserkNext:false,chips:E.chips||RULES.startChips,aggr:E.aggr,loose:E.loose,bluff:E.bluff});
   drawEnemy(E);log(`${E.lv}단계: ${E.name} (${E.title})에게 도전합니다`,true);
-  dealer=-1;handNo=0;tells.fold=0;tells.faced=0;board=[];stage=0;toAct=-1;waitingNext=false;render();
+  dealer=-1;handNo=0;tells.fold=0;tells.faced=0;board=[];stage=0;toAct=-1;waitingNext=false;lastMeWin=false;lastPot=0;render();
+  if(noIntro)return;
+  saveGame('stage',level);
   if(E.intro&&!seenIntro[level]){seenIntro[level]=1;return playDialog(E.intro,beginPlay)}
   beginPlay();
 }
 
 function startHand(){
-  result=null;
+  if(startHand.lock)return;startHand.lock=true;setTimeout(()=>{startHand.lock=false},300);
+  result=null;$('ctrl').innerHTML='<div class="wait">카드를 나누는 중…</div>';
   {const st=ENEMIES[level].style||{};if(st.moody&&P[1]){const jl=.4+(lastMeWin?.25:0);P[1].mood=Math.random()<jl?'jealous':'kind';P[1].shown=Math.random()<.2?(P[1].mood==='jealous'?'kind':'jealous'):P[1].mood}}
   if(rageOn()&&P[1]&&P[1].berserkNext&&P[1].chips>0){P[1].berserkNext=false;P[1].berserkNow=true;$('scene').classList.add('bz');later2(()=>fx('광폭화!'),80)}
   waitingNext=false;
@@ -749,8 +756,9 @@ function endHand(){
   waitingNext=true;render();
   if(P[0].chips<=0)return later(()=>gameOver(false),1200);
   if(P.filter(p=>p.chips>0).length===1)return later(()=>gameOver(true),1200);
+  saveGame('hand',level);
   $('ctrl').innerHTML=`<button class="btn next" id="nextB">다음 판 ▶</button><div class="kbd">결과를 확인하고 다음 판으로 넘어가세요.</div>`;
-  $('nextB').onclick=startHand;
+  $('nextB').onclick=()=>{if(waitingNext)startHand()};
 }
 function gameOver(win){
   waitingNext=false;render();
@@ -758,6 +766,7 @@ function gameOver(win){
   $('ovT').textContent=win?(nx?`${E.lv}단계 클리어!`:'도박의 신 등극!'):'패배';
   let got='';if(win){const nw=eSkills(E).filter(k=>!mySkills.includes(k));nw.forEach(k=>{mySkills.push(k);stolen.add(k)});if(nw.length)got=` ${E.name}의 스킬 ${nw.map(k=>`「${SKILLS[k].name}」`).join(', ')}을(를) 빼앗았다!`}
   $('ovP').textContent=win?`${E.name}: “${E.lines.clear}” · ${handNo}판 만에 승리했어요.${got}`+(nx?'':' 🎉 모든 신을 꺾었어요! 당신이 새로운 도박의 신입니다. 얻은 스킬로 처음부터 다시 도전할 수 있어요.'):`${E.name}: “${E.lines.over}” · ${handNo}판에서 칩을 모두 잃었어요.`;
+  saveGame('stage',win?(nx?level+1:0):level);
   $('ovB').textContent=win?(nx?`${nx.lv}단계 도전`:'처음부터 다시'):'다시 도전';
   $('ovB').onclick=()=>{if(win)level=nx?level+1:0;initGame()};
   $('ov').classList.add('on');$('ctrl').innerHTML='';
@@ -1229,12 +1238,45 @@ document.addEventListener('keydown',e=>{if($('rk').classList.contains('on')){if(
   if(!$('bF'))return;
   if(k==='f')$('bF').click();else if(k==='c')$('bC')?.click();else if(k==='r')$('bR')?.click();
   else if(k==='a'&&$('rz')){$('rz').value=$('rz').max;$('rz').oninput();$('bR').click()}});
-$('newGame').onclick=initGame;$('ovB').onclick=initGame;
+$('newGame').onclick=()=>showTitle();$('ovB').onclick=()=>initGame();
+/* ===== 저장 (판이 끝날 때마다 자동 저장) ===== */
+const SAVE_KEY='olympus_holdem_save_v1';
+const PKEYS=['chips','mana','rage','berserkNext','interest','serious','wrath','tilt','grudge','phase'];
+function saveGame(mode,lv){try{const d={v:1,mode,level:lv,mySkills:mySkills.slice(),stolen:[...stolen],passive,equipped:equipped.slice(),seenIntro:Object.assign({},seenIntro),at:Date.now()};
+  if(mode==='hand'){d.handNo=handNo;d.dealer=dealer;d.tells=Object.assign({},tells);d.lastMeWin=lastMeWin;d.lastPot=lastPot;d.reviveUsed=reviveUsed;d.players=P.map(p=>{const o={};PKEYS.forEach(k=>o[k]=p[k]);return o})}
+  localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(e){}}
+function loadSave(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return d&&d.v===1&&ENEMIES[d.level]?d:null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+function applyMeta(d){mySkills.length=0;(d.mySkills||['fate']).forEach(k=>SKILLS[k]&&mySkills.push(k));stolen.clear();(d.stolen||[]).forEach(k=>stolen.add(k));
+  passive=d.passive||null;equipped=(d.equipped||[]).filter(k=>mySkills.includes(k));Object.keys(seenIntro).forEach(k=>delete seenIntro[k]);Object.assign(seenIntro,d.seenIntro||{});level=d.level}
+function resumeGame(d){applyMeta(d);
+  if(d.mode!=='hand'||!d.players){initGame();return}
+  initGame(true);
+  d.players.forEach((o,i)=>{if(P[i])PKEYS.forEach(k=>{if(o[k]!==undefined)P[i][k]=o[k]})});
+  handNo=d.handNo||0;dealer=d.dealer;Object.assign(tells,d.tells||{});lastMeWin=!!d.lastMeWin;lastPot=d.lastPot||0;reviveUsed=!!d.reviveUsed;
+  if(!equipped.length)equipped=mySkills.slice(0,SLOTS);
+  log(`저장된 게임을 이어서 합니다 (${handNo}번째 판까지 진행)`,true);render();
+  if(P[0].chips<=0||P[1].chips<=0){startHand();return}
+  waitingNext=true;render();
+  $('ctrl').innerHTML=`<button class="btn next" id="nextB">이어서 ${handNo+1}번째 판 ▶</button><div class="kbd">저장된 지점부터 이어서 시작해요.</div>`;$('nextB').onclick=()=>{if(waitingNext)startHand()}}
+function newRun(){clearSave();applyMeta({level:0,mySkills:['fate'],stolen:[],passive:null,equipped:[],seenIntro:{}});initGame()}
 /* ===== 시작 화면 ===== */
-function startFromTitle(){const t=$('title');if(!t.classList.contains('on'))return;t.classList.remove('on');initGame()}
-$('ttlGo').onclick=startFromTitle;
+function startFromTitle(){const t=$('title');if(!t.classList.contains('on'))return;t.classList.remove('on');const d=loadSave();if(d)resumeGame(d);else newRun()}
+$('ttlGo').onclick=startFromTitle;$('ttlCont').onclick=startFromTitle;
+let ttlArmed=false;
+function refreshTitle(){const d=loadSave();ttlArmed=false;$('ttlNew').textContent='처음부터';$('ttlNew').classList.remove('warn');
+  if(d){const E=ENEMIES[d.level],me=d.players&&d.players[0],pv=PASSIVES.find(x=>x.id===d.passive);
+    $('ttlSaveInfo').innerHTML=`<b>저장된 게임</b><span>${E.lv}단계 · ${E.name}${d.mode==='hand'&&me?` · ${d.handNo}번째 판 · 칩 ${fmt(me.chips)}`:' · 단계 처음부터'}</span><span>${pv?'패시브 '+pv.name+' · ':''}보유 스킬 ${d.mySkills.length}개</span>`;
+    $('ttlSave').style.display='';$('ttlGo').style.display='none'}
+  else{$('ttlSave').style.display='none';$('ttlGo').style.display=''}}
+$('ttlNew').onclick=()=>{if(!ttlArmed){ttlArmed=true;$('ttlNew').textContent='한 번 더 누르면 저장 기록이 지워져요';$('ttlNew').classList.add('warn');return}
+  $('title').classList.remove('on');newRun()};
+function showTitle(){clearTimeout(timer);if(dlg){clearInterval(dlg.typing);dlg=null;$('talk').classList.remove('on')}
+  ['pv','lo','ov','rk'].forEach(id=>$(id).classList.remove('on'));refreshTitle();$('title').classList.add('on');$('title').scrollTop=0;
+  ($('ttlGo').style.display==='none'?$('ttlCont'):$('ttlGo')).focus({preventScroll:true})}
+refreshTitle();
 document.addEventListener('keydown',e=>{if($('title').classList.contains('on')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();startFromTitle()}},true);
-$('ttlGo').focus({preventScroll:true});
+($('ttlGo').style.display==='none'?$('ttlCont'):$('ttlGo')).focus({preventScroll:true});
 }
 </script>
 </body>
