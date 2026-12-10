@@ -720,6 +720,9 @@ function winUncontested(){result={names:[P.find(inHand).name],hand:null,amt:potT
 
 function showdown(){
   stage=4;const live=P.filter(inHand);
+  // 콜 받지 못한 초과 베팅은 승리가 아니라 반환 (올인 금액이 서로 다를 때)
+  {const byT=P.slice().sort((x,y)=>y.total-x.total);const top=byT[0],sec=byT[1]?byT[1].total:0;
+   if(top.total>sec){const back=top.total-sec;top.total=sec;top.chips+=back;log(`${top.name}: 콜 받지 못한 ${fmt(back)} 반환`)}}
   live.forEach(p=>{p.show=true;p.score=best(p.hand.concat(board));p.last=handName(p.score)});
   const lv=[...new Set(P.map(p=>p.total).filter(t=>t>0))].sort((a,b)=>a-b);
   const won=new Map();let prev=0;
