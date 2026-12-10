@@ -47,6 +47,38 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .scene.bz .bgsvg{filter:sepia(.8) saturate(3) hue-rotate(-25deg) brightness(.75);transition:filter .6s}
 .scene.bz{box-shadow:inset 0 0 140px rgba(255,40,20,.55)}
 .scene.bz .av svg{filter:drop-shadow(0 0 18px rgba(255,60,30,.9))}
+.dim.pink{background:radial-gradient(ellipse 260px 260px at 50% 28%,rgba(255,150,190,.12),rgba(120,20,70,.72) 100%)}
+.scene.chm{box-shadow:inset 0 0 120px rgba(255,120,180,.55)}.scene.chm .bgsvg{filter:hue-rotate(-40deg) saturate(1.4)}
+.axn.chn{background:#6b1a44;color:#ffe0ee}
+
+.cd.wild{background:linear-gradient(135deg,#fff6cf,#f2c94c 45%,#b07ad8);color:#3a1a5a}.cd.wild i{font-size:calc(var(--w)*.2);font-weight:900}
+.cd.bk.dead{background:radial-gradient(#2a1a3a,#0a0610);border:2px solid #5ad0c8;display:flex;align-items:center;justify-content:center}.cd.bk.dead span{color:#5ad0c8;font-size:calc(var(--w)*.45)}
+.cd.mine-dead{outline:2px dashed #5ad0c8;outline-offset:2px;filter:brightness(.8)}
+.me.exposed .cd{box-shadow:0 0 0 3px #ffd34a,0 0 24px rgba(255,211,74,.9)!important}
+.scene.drunk .s-bd .cd,.scene.drunk .me .cd{filter:blur(2.6px) saturate(.6);animation:sway 2.4s ease-in-out infinite}
+.scene.drunk .me{animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{translate:0 0;rotate:0deg}25%{translate:-4px 2px;rotate:-1.5deg}75%{translate:4px -2px;rotate:1.5deg}}
+.dim.blue{background:radial-gradient(ellipse 260px 260px at 50% 28%,rgba(180,230,255,.15),rgba(10,40,80,.75) 100%)}
+.dim.gold{background:radial-gradient(ellipse 300px 300px at 50% 30%,rgba(255,250,200,.9),rgba(255,210,80,.5) 60%,rgba(255,240,200,.85) 100%)}
+.dim.purple{background:radial-gradient(ellipse 260px 260px at 50% 28%,rgba(200,140,255,.12),rgba(60,10,80,.75) 100%)}
+.dim.dark{background:radial-gradient(ellipse 200px 200px at 50% 28%,rgba(90,208,200,.12),rgba(0,0,0,.88) 100%)}
+.mana.ten{gap:3px}.mana.ten i{width:7px;height:7px}
+.wx{font-size:11px;color:#8fd0f0;margin-top:2px}
+.rage.int i{background:linear-gradient(90deg,#7b3fa0,#e86ac0)}.rage.int{color:#e0b0ff}.rage.int b{background:#2a1238;border-color:#5a2a6b}
+.scene.st-forge .bgsvg{filter:sepia(.6) saturate(2.2) hue-rotate(-15deg) brightness(.8)}
+.scene.st-wine .bgsvg{filter:hue-rotate(-60deg) saturate(1.3) brightness(.85)}
+.scene.st-snow .bgsvg{filter:saturate(.25) brightness(1.05) hue-rotate(170deg)}
+.scene.st-snow::after,.scene.wx-storm::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 80px 120px,#fff,transparent),radial-gradient(3px 3px at 150px 60px,#fff,transparent),radial-gradient(2px 2px at 220px 160px,#fff,transparent),radial-gradient(2px 2px at 300px 90px,#fff,transparent);background-size:340px 220px;animation:snow 9s linear infinite;opacity:.85}
+.scene.wx-storm::after{background-image:linear-gradient(105deg,transparent 48%,rgba(180,220,255,.5) 49%,transparent 50%);background-size:26px 60px;animation:rain .5s linear infinite;opacity:.6}
+@keyframes snow{to{background-position:60px 220px}}@keyframes rain{to{background-position:-12px 60px}}
+.scene.st-sun .bgsvg{filter:brightness(1.25) saturate(1.3) sepia(.25)}
+.scene.st-sun{box-shadow:inset 0 0 160px rgba(255,220,120,.45)}
+.scene.st-dark .bgsvg{filter:brightness(.32) saturate(.4) hue-rotate(160deg)}
+.scene.st-dark{box-shadow:inset 0 0 180px rgba(0,0,0,.9)}
+.scene.st-sea .bgsvg{filter:hue-rotate(150deg) saturate(1.2) brightness(.85)}
+.scene.wx-wave .bgsvg{filter:hue-rotate(160deg) saturate(1.5) brightness(.7)}
+.scene.st-zeus .bgsvg{filter:hue-rotate(200deg) saturate(.8) brightness(.75)}
+.scene.st-zeus{box-shadow:inset 0 0 140px rgba(120,140,255,.4)}
 .dim.red{background:radial-gradient(ellipse 260px 260px at 50% 38%,rgba(255,40,20,.15),rgba(90,0,0,.75) 100%)}
 
 .res{position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);z-index:6;display:none;flex-direction:column;align-items:center;gap:2px;background:rgba(10,8,6,.86);border:2px solid #c8371e;border-radius:14px;padding:10px 26px;text-align:center;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -134,7 +166,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .mytag .h{font-weight:700;font-size:14px}
 .mybub{position:absolute;right:max(2%,10px);bottom:5%;z-index:5;background:#fdfaf2;color:#1d1a14;font-weight:900;padding:7px 12px;border-radius:14px 14px 4px 14px;opacity:0;transition:opacity .2s}
 .mybub.on{opacity:1}
-@media(max-width:600px){.mytag{bottom:auto;top:46%;left:8px;padding:6px 10px}.mybub{bottom:auto;top:46%;right:8px}}
+@media(max-width:600px){.mytag{bottom:2%;top:auto;left:8px;padding:6px 10px}.mybub{right:auto;left:8px;top:auto;bottom:25%}.me{left:64%}.me.fold{transform:translateX(-50%) translateY(45%)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="chipHi" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>
 <main class="scene" id="scene">
@@ -178,7 +210,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   <div class="opp" id="opp">
     <div class="av" id="av"></div>
     <div class="bub" id="oBub"></div>
-    <div class="tag"><div class="t" id="oTitle"></div><div class="n" id="oName">-</div><div class="c" id="oChips">0</div><div class="mana" id="oMana" data-tip="마나 (최대 5)&#10;판을 이기면 1개씩 차요. 스킬을 쓰면 비용만큼 줄어요." aria-label="헤르메스 마나"></div><div class="sk" id="oSkill"></div><div class="rage" id="oRage" style="display:none" data-tip="분노 게이지&#10;아레스가 지면 +30, 폴드하면 +20, 내가 레이즈하면 +8.&#10;100이 되면 다음 판 광폭화: 무조건 올인!"><span>분노</span><b><i id="oRageI"></i></b></div></div>
+    <div class="tag"><div class="t" id="oTitle"></div><div class="n" id="oName">-</div><div class="c" id="oChips">0</div><div class="mana" id="oMana" data-tip="마나 (최대 5)&#10;판을 이기면 1개씩 차요. 스킬을 쓰면 비용만큼 줄어요." aria-label="헤르메스 마나"></div><div class="sk" id="oSkill"></div><div class="wx" id="oWx" style="display:none"></div><div class="rage" id="oRage" style="display:none" data-tip=""><span id="oRageL">분노</span><b><i id="oRageI"></i></b></div></div>
   </div>
   <div class="talk" id="talk" role="dialog" aria-live="polite" aria-label="헤르메스의 대사"><div class="nm" id="talkNm">헤르메스</div><p id="talkTx"></p><button class="tnext" id="talkNext" aria-label="다음 대사">▼</button></div>
   <div class="tz"><div class="felt">
@@ -250,6 +282,30 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .rkl .cs{display:flex;gap:3px;--cw:26px}.rkl .cs .cd{animation:none;border:1px solid #d8d2c2}.rkl .cs .cd.kk{opacity:.4}
 .rkt{margin-top:14px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}.rkt ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}.rkt li{margin:3px 0;word-break:keep-all}
 @media(max-width:560px){.rkl li{grid-template-columns:24px minmax(0,1fr)}.rkl .cs{grid-column:2;--cw:24px}}
+.skrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.skb{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #6cc4ff;background:#173a5c;color:#d9efff;font-weight:900;font-size:13px;line-height:1;flex:none}
+.skb.ps{border-color:#ffd86a;background:#3a2a12;color:#ffd86a}.skb.ax{border-color:#ff7a62;background:#5a1a10;color:#ffd9cf}
+.skb.big{width:64px;height:64px;font:400 30px "Black Han Sans",sans-serif}
+.own{font-size:11px;color:#9fd6ff;align-self:center;white-space:nowrap}
+.pvc.lo.sel{border-color:#6cc4ff;box-shadow:0 0 0 3px rgba(108,196,255,.35);background:linear-gradient(#173a5c,#0f2236)}
+.pvc.lo.sel::after{content:"장착";position:absolute;top:10px;right:12px;font-size:12px;font-weight:900;color:#0f2236;background:#6cc4ff;border-radius:999px;padding:1px 8px}
+.pv{align-items:safe center}
+@media(max-width:600px){.pvc.lo{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;row-gap:1px;text-align:left;align-items:center;justify-items:start;padding:10px 12px}
+ .pvc.lo .pvi{grid-row:1/4;width:44px;height:44px;font-size:22px}.pvc.lo b{font-size:19px}.pvc.lo .pvd{font-size:12.5px}.pvc.lo em{margin-top:0}.pvc.lo.sel::after{top:8px;right:8px}
+ .skb{width:22px;height:22px;font-size:11px}.own{font-size:10px}.skrow{gap:4px}
+ .b-skill{font-size:13px;white-space:normal;line-height:1.25;padding:4px 6px}}
+.pvc{position:relative}.logo{margin-top:16px;width:100%;max-width:320px;position:sticky;bottom:0}
+.ttl{position:fixed;inset:0;z-index:30;display:none;align-items:safe center;justify-content:center;padding:20px 14px;overflow-y:auto;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,190,110,.25),transparent 70%),radial-gradient(ellipse 120% 80% at 50% 40%,#2a1d14,#0b0806 80%)}
+.ttl.on{display:flex}
+.ttlbox{max-width:560px;width:100%;text-align:center;color:#f1ecdf}
+.ttlk{font-size:13px;color:#d6bf86;letter-spacing:.5px}
+.ttlbox h1{font:400 clamp(44px,11vw,72px)/1.05 "Black Han Sans",sans-serif;margin:6px 0 14px;color:#ffd86a;text-shadow:0 4px 0 #6b3a10,0 0 30px rgba(255,200,80,.35)}
+.ttls{font-size:15.5px;line-height:1.65;color:#e4dccb;margin:0 0 16px;word-break:keep-all}.ttls b{color:#ffd86a}
+.ttln{background:rgba(233,185,73,.12);border:1px solid #d6bf86;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.65;word-break:keep-all;margin-bottom:14px}.ttln b{color:#ffe7a6}
+.ttlr{list-style:none;margin:0 0 20px;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px}
+.ttlr li{background:rgba(255,255,255,.05);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.5;color:#d8cfbd;word-break:keep-all}.ttlr b{color:#9fd6ff}
+.ttlgo{width:100%;max-width:320px;min-height:54px;font-size:20px!important;animation:bob 1.6s ease-in-out infinite}
+.ttlh{margin-top:12px;font-size:12.5px;color:#9b937f}.ttlh b{color:#d6bf86}
 .tip{position:fixed;z-index:40;max-width:270px;background:#14100c;color:#f1ecdf;border:1px solid #d6bf86;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.5;white-space:pre-line;word-break:keep-all;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .tip.on{opacity:1;transform:none}.tip::first-line{color:#ffd86a;font-weight:900}
 [data-tip]{cursor:help}.tipw{display:flex;flex:1 1 0}.tipw .btn{flex:1}.b-skill[disabled]{pointer-events:none}
@@ -270,6 +326,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <li>무늬(♠♥♦♣)에는 우열이 없어요. 5장이 완전히 같으면 무승부이고 팟을 나눠 가져요.</li>
 <li>A는 가장 낮은 숫자로도 쓸 수 있어서 A-2-3-4-5도 스트레이트예요.</li>
 </ul></div></div></div>
+<div class="pv" id="lo" role="dialog" aria-label="스킬 장착"><div class="pvbox"><h2>스킬 장착</h2><p>보유한 스킬 중 이번 단계에 가져갈 스킬을 <b id="loCnt"></b> 고르세요.</p><div class="pvl" id="loList"></div><button class="btn next logo" id="loGo">이대로 출전</button></div></div>
+<div class="ttl on" id="title" role="dialog" aria-labelledby="ttlH"><div class="ttlbox">
+<div class="ttlk">그리스 로마 신화 × 텍사스 홀덤</div>
+<h1 id="ttlH">올림포스 홀덤</h1>
+<p class="ttls">도박에 빠져 인생을 탕진한 인간 앞에 전령의 신 헤르메스가 나타났다. 비어 있는 <b>도박의 신</b> 자리에 앉을 자격이 있는지, 올림포스의 신 열 명이 차례로 시험한다.</p>
+<div class="ttln"><b>올림포스 신들의 플레이스타일은 실제 신들의 성격과 관련이 깊습니다.</b><br>그리스 로마 신화를 잘 아시는 분이라면 플레이스타일을 유추하기 편합니다.</div>
+<ul class="ttlr">
+<li><b>1:1 헤즈업 홀덤</b> · 신의 칩을 모두 따면 다음 단계로, 10단계 제우스를 이기면 도박의 신이 됩니다.</li>
+<li><b>마나와 스킬</b> · 판을 이기면 마나가 차고, 마나로 스킬을 씁니다. 신을 이기면 그 신의 스킬을 빼앗습니다.</li>
+<li><b>패시브</b> · 시작할 때 하나를 고릅니다. 강한 만큼 부작용도 있어요.</li>
+</ul>
+<button class="btn next ttlgo" id="ttlGo">게임 시작</button>
+<div class="ttlh">처음이라면 오른쪽 위 <b>족보</b> 버튼으로 홀덤 족보를 확인할 수 있어요.</div>
+</div></div>
 <div class="tip" id="tip" role="tooltip"></div>
 <div class="ov" id="ov"><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><button class="btn next" id="ovB">다시 시작</button></div></div>
 
@@ -311,8 +381,106 @@ const ENEMIES=[
    moods:{normal:['M88 116 Q100 111 112 116','M76 84 L96 89 M104 89 L124 84'],happy:['M88 113 Q100 120 112 112','M76 85 L96 88 M104 88 L124 85'],
      sad:['M88 115 L112 115 M91 112 L91 118 M96 112 L96 118 M100 112 L100 118 M104 112 L104 118 M109 112 L109 118','M76 82 L97 90 M103 90 L124 82'],
      think:['M90 115 Q100 113 110 115','M76 85 L96 88 M104 87 L124 84'],rage:['M88 116 Q100 111 112 116','M76 82 L97 91 M103 91 L124 82']}},
+  {lv:3,name:'아프로디테',title:'사랑과 아름다움의 신',skill:'charm',dlgMood:'normal',aggr:.5,loose:.5,bluff:.2,
+   intro:[
+     '어머, 우리 아레스를 울린 게 이 귀여운 기생충이야?',
+     '후후, 그이 지금 신전 구석에서 창을 끌어안고 훌쩍이고 있어. 덕분에 꼴이 아주 볼만하더라.',
+     '난 아프로디테. 사랑과 아름다움의 신이자, 올림포스에서 가장 아름다운 존재지.',
+     '근데 너… 니 까짓게 신이 될 수 있다고 생각해? 거울은 보고 다니니?',
+     '신의 자리는 아름다운 자의 것이야. 너처럼 칩 냄새 풀풀 나는 인간 말고.',
+     '걱정 마, 아프게는 안 할게. 내 눈을 보는 순간 넌 알아서 칩을 다 내놓게 될 테니까.',
+     '자, 이리 와. 언니가 예뻐해 줄게. …칩이 한 개도 안 남을 때까지♥'],
+   lines:{win:'어머, 벌써 끝? 시시해라~',foldWin:'도망가는 뒷모습도 참 못생겼네.',lose:'…흥! 봐준 거야, 착각하지 마.',over:'역시 기생충은 기생충이네. 바이바이~♥',clear:'…좋아, 인정해 줄게. 너, 생각보다 꽤 멋있는걸? 다음 신에게 가 봐.',charm:'내 눈을 봐… 넌 이제 도망 못 가♥'},
+   style:{ // 변덕형: 판마다 기분(상냥/질투)이 바뀌고 얼굴에 드러남. 20%는 표정을 속임
+     moody:true,trap:.3,sizes:[.5,.75],
+     kind:{aggr:.3,bluff:.08,trap:.6,sizes:[.33,.5,.75]},
+     jealous:{aggr:.8,bluff:.35,trap:.1,sizes:[.75,1.1,1.6]},
+     taunts:{bluff:['어머, 무서워?','내 눈을 봐~','따라올 거지?'],trap:['걸렸네? 귀여워라♥']}},
+   toggles:['eyeR','wink','lids'],
+   moods:{normal:['M94 113 Q100 117.5 106 113','M81 81 Q88 78.5 95 80.5 M105 80.5 Q112 78.5 119 81',['eyeR']],
+     jealous:['M96 115.5 Q100 112.5 104 115.5','M81 80 Q88 80.5 95 83 M105 83 Q112 80.5 119 80',['eyeR','lids']],
+     happy:['M92.5 112 Q100 120 107.5 112','M81 79.5 Q88 76 95 79 M105 79 Q112 76 119 79.5',['wink']],
+     sad:['M95 116.5 Q100 113 105 116.5','M81 82 Q88 79.5 95 79 M105 79 Q112 79.5 119 82',['eyeR']],
+     think:['M95 114 Q100 115.5 105 114','M81 81 Q88 78.5 95 80.5 M105 80.5 Q112 78.5 119 81',['eyeR']]}},
+
+  {lv:4,name:'헤파이스토스',title:'대장장이와 불의 신',skill:'forge',scene:'forge',dlgMood:'sad',aggr:.6,loose:.4,bluff:.05,
+   intro:['…네 놈이냐. 내 아내 아프로디테를 울리고 올라온 놈이.',
+     '그녀가 날 한 번도 제대로 봐 준 적이 없어도 상관없다. 그녀는 내가 평생을 바쳐 사랑한 여자다!',
+     '그런데 너 같은 인간쓰레기 도박꾼이 감히 그녀를 이기고, 비웃으며 여기까지 올라와?',
+     '난 헤파이스토스. 신들의 무기를 벼려 온 대장장이다. 내 손에 들어온 쇳덩이는 전부 내가 원하는 모양이 되지.',
+     '네 놈의 칩도, 네 놈의 운명도 이 망치로 두들겨 납작하게 만들어 주마!'],
+   lines:{win:'쇠는 두드려야 단단해지는 법이다.',foldWin:'흥, 망치 소리만 듣고도 도망가는군.',lose:'크윽… 아직 담금질이 덜 됐나.',over:'찌꺼기는 용광로에나 던져 버려야지.',clear:'…그녀가 왜 졌는지 알겠군. 가라. 다음 신이 기다린다.',sk_forge:'쾅! 쾅! 좋은 쇠가 나왔군.'},
+   style:{aggr:.75,bluff:.04,trap:.2,sizes:[.75,1,1.3],tight:true,tilt:true,taunts:{bluff:['두들겨 주마!'],trap:['걸려들었군, 쇳덩이 같은 놈!']}},
+   moods:{normal:['M90 118 Q100 115 110 119','M74 82 Q90 78 98 84 Q106 80 124 84'],happy:['M88 116 Q100 124 112 116','M74 82 Q90 78 98 84 Q106 80 124 84'],
+     sad:['M90 121 Q100 115 110 121','M74 80 Q90 82 98 88 Q106 82 124 80'],think:['M92 119 L108 119','M74 82 Q90 80 98 85 Q106 81 124 84']}},
+  {lv:5,name:'디오니소스',title:'술과 축제의 신',skill:'drunk',scene:'wine',dlgMood:'happy',aggr:.55,loose:.9,bluff:.3,
+   intro:['오~ 네가 그 소문의 인간이구나? 히끅.',
+     '난 디오니소스. 술과 축제의 신이지. 사실 이 대결엔 별로 관심 없어~',
+     '도박의 신 자리? 그런 딱딱한 자리 누가 앉든 무슨 상관이야. 그냥 재밌어 보여서 나와 본 거야.',
+     '…근데 말이야, 인간 주제에 신들을 하나씩 쓰러뜨리고 올라오는 녀석은 처음 봐. 너 꽤 재밌는데?',
+     '자, 한 잔 받아. 취하든 이기든, 오늘 밤은 즐겁게 놀아 보자고! 히끅!'],
+   lines:{win:'아하하! 술맛 좋다~',foldWin:'에이~ 벌써 빼는 거야? 재미없게.',lose:'오오! 방금 거 멋있었어! 한 판 더!',over:'음~ 오늘 파티는 여기까지인가? 다음에 또 놀자~',clear:'하하, 역시 내 눈이 정확했어! 너 진짜 재밌는 녀석이야. 다음 신한테도 한 방 먹여 줘!',serious:'…좋아. 이제부터 진지하게 놀아 줄게.',sk_drunk:'자, 한 잔 받아~ 원샷!'},
+   style:{aggr:.55,bluff:.3,trap:.1,sizes:[.3,.6,1,1.5,2],chaos:true,interest:true,
+     serious:{aggr:.7,bluff:.12,trap:.35,sizes:[.6,.8,1],chaos:false},
+     taunts:{bluff:['히끅~ 따라와 봐!','에라 모르겠다~','재밌지?'],trap:['헤헤, 속았지~?']}},
+   moods:{normal:['M88 111 Q100 124 112 111','M78 80 Q88 76 96 80 M104 80 Q112 76 122 80'],happy:['M86 110 Q100 128 114 110','M78 78 Q88 74 96 78 M104 78 Q112 74 122 78'],
+     sad:['M92 116 Q100 112 108 116','M78 81 Q88 79 96 80 M104 80 Q112 79 122 81'],think:['M92 114 Q100 117 108 114','M78 80 Q88 76 96 80 M104 80 Q112 76 122 80']}},
+  {lv:6,name:'데메테르',title:'곡식과 수확의 여신',skill:'frost',scene:'snow',dlgMood:'sad',aggr:.6,loose:.5,bluff:.22,
+   intro:['…또 인간이군. 하필 이런 때에.',
+     '지금이 무슨 계절인지 아나? 내 딸 페르세포네가 저승에 가 있는, 겨울이다.',
+     '딸이 없는 동안 대지는 얼어붙고, 내 인내심도 함께 얼어붙지.',
+     '난 데메테르. 곡식과 수확의 여신이다. 오늘 내 기분은 최악이니 쓸데없는 말은 하지 마라.',
+     '네 칩도 이 들판처럼, 하나도 남김없이 얼려 주겠다.'],
+   lines:{win:'겨울엔 아무것도 자라지 않는 법이다.',foldWin:'한심하군. 추위에 떨며 도망치다니.',lose:'…이 추위 속에서 감히.',over:'얼어 죽기 싫으면 썩 꺼져라.',clear:'…봄이 오면 다시 생각해 주지. 가라.',sk_frost:'얼어붙어라.'},
+   style:{aggr:.6,bluff:.22,trap:.1,sizes:[.6,.8,1.1],stab:true,impatient:true,taunts:{bluff:['겨울은 길다.','버틸 수 있겠나?']}},
+   moods:{normal:['M92 116 Q100 113 108 116','M78 83 L96 87 M104 87 L122 83'],happy:['M92 114 Q100 118 108 114','M78 84 L96 86 M104 86 L122 84'],
+     sad:['M92 117 Q100 112 108 117','M78 81 L96 88 M104 88 L122 81'],think:['M93 115 L107 115','M78 83 L96 87 M104 87 L122 83']}},
+  {lv:7,name:'헬리오스',title:'태양과 진실의 신',skill:'truth',scene:'sun',dlgMood:'normal',aggr:.55,loose:.35,bluff:0,
+   intro:['멈춰라, 인간.',
+     '나는 헬리오스. 하늘을 가로지르며 세상의 모든 맹세와 진실을 지켜보는 태양이다.',
+     '네가 여기까지 온 것도 모두 보았다. 속임수와 요행, 그리고 빼앗은 신들의 힘으로.',
+     '인간이 신이 된다? 그것은 세상의 질서를 무너뜨리는 일이다. 나는 결코 인정하지 않는다.',
+     '내 빛 앞에서는 어떤 거짓도 숨길 수 없다. 정정당당하게 겨루어라.'],
+   lines:{win:'진실은 언제나 드러나는 법.',foldWin:'현명한 판단이다.',lose:'…인정하지. 이번 판은 네 것이다.',over:'질서는 지켜졌다. 돌아가라, 인간.',clear:'…맹세하겠다. 너는 정당하게 나를 이겼다. 길을 비켜 주지.',liar:'거짓말쟁이! 내 빛 앞에서 블러핑이라니!',sk_truth:'진실의 빛이 너를 비춘다!'},
+   style:{aggr:.65,bluff:0,trap:0,sizes:[.6,.75,1],honest:true,liar:true,taunts:{}},
+   moods:{normal:['M90 115 L110 115','M77 83 L97 85 M103 85 L123 83'],happy:['M91 114 Q100 118 109 114','M77 83 L97 85 M103 85 L123 83'],
+     sad:['M91 117 Q100 113 109 117','M77 81 L97 87 M103 87 L123 81'],think:['M92 115 L108 115','M77 83 L97 85 M103 85 L123 83']}},
+  {lv:8,name:'하데스',title:'저승과 죽음의 신',skill:'dead',scene:'dark',dlgMood:'normal',aggr:.5,loose:.5,bluff:.15,revive:true,regret:true,
+   intro:['……',
+     '…저승까지 소문이 들리더군. 신들을 하나씩 꺾어 가는 인간이 있다고.',
+     '나는 하데스. 죽은 자들의 왕이다. …말은 많이 하지 않는다.',
+     '…올림포스의 녀석들은 너를 비웃겠지. 하지만 나는 아니다.',
+     '…보여 다오. 끝까지 버티는 자가 어디까지 갈 수 있는지.'],
+   lines:{win:'……',foldWin:'…서두르지 마라.',lose:'…그래. 그거다.',over:'…아직은 때가 아니었군. 다시 와라.',clear:'…잘했다. 가라. 위에서 기다리는 녀석들이 있다.',revive:'…아직 끝나지 않았다. 일어나라.',regret:'…아깝군. 그 패, 이길 수 있었다.',sk_dead:'……'},
+   style:{aggr:.5,bluff:.15,trap:.3,sizes:[.5,.75,1],taunts:{bluff:['……'],trap:['……']}},
+   moods:{normal:['M92 112 L108 112','M77 84 L97 86 M103 86 L123 84'],happy:['M93 112 Q100 114 107 111','M77 84 L97 86 M103 86 L123 84'],
+     sad:['M92 113 L108 113','M77 83 L97 87 M103 87 L123 83'],think:['M93 112 L107 112','M77 84 L97 86 M103 86 L123 84']}},
+  {lv:9,name:'포세이돈',title:'바다와 지진의 신',skill:'storm',weather:true,scene:'sea',dlgMood:'sad',aggr:.4,loose:.45,bluff:.12,
+   intro:['뭐야, 네가 그 인간이야? 생각보다 별거 없게 생겼네.',
+     '난 포세이돈! 바다의 왕이자 제우스 형님 다음으로 위대한 신이다!',
+     '어떻게 인간 따위가 우리랑 어깨를 나란히 하려 해? 말도 안 되지!',
+     '흥, 그리고 미리 말해 두는데 내 칩은 한 개도 그냥 못 줘. 한 개도!',
+     '바다는 변덕스럽다고! 오늘 날씨가 네 편일 거라고 생각하지 마라!'],
+   lines:{win:'거봐! 바다는 내 편이라니까!',foldWin:'하하! 겁쟁이 녀석!',lose:'내… 내 칩! 내 칩 돌려내!',over:'흥! 인간은 육지에서 흙이나 파먹어라!',clear:'…치사하게 이기다니! 흥, 제우스 형님한테 가서 혼이나 나라!',grudge:'내 칩 돌려내!',sk_storm:'바다여, 뒤집혀라!'},
+   style:{aggr:.4,bluff:.12,trap:.2,sizes:[.33,.4,.5],petty:true,grudge:true,weather:true,taunts:{bluff:['흥, 따라와 봐!'],trap:['헤헷, 걸렸다!']}},
+   moods:{normal:['M95 116 Q100 113 105 116 Q100 118 95 116Z','M78 84 L96 88 M104 88 L122 84'],happy:['M93 115 Q100 119 107 115 Q100 117 93 115Z','M78 85 L96 87 M104 87 L122 85'],
+     sad:['M95 117 Q100 113 105 117 Q100 116 95 117Z','M78 82 L96 89 M104 89 L122 82'],think:['M96 116 Q100 114 104 116 Q100 117 96 116Z','M78 84 L96 88 M104 88 L122 84']}},
+  {lv:10,name:'제우스',title:'올림포스의 왕',skills:['bolt','morph'],chips:3000,manaMax:10,manaGain:2,scene:'zeus',dlgMood:'normal',aggr:.5,loose:.5,bluff:.15,
+   intro:['…왔구나, 인간이여.',
+     '헤르메스부터 포세이돈까지. 내 형제와 자식들을 모두 꺾고 이 자리에 섰다.',
+     '처음엔 하찮은 도박꾼이라 여겼다. 허나 이제는 인정하마. 너는 강하다.',
+     '그러나 신의 자리는 강하다는 것만으로는 얻을 수 없다.',
+     '나는 제우스. 올림포스의 왕이자 하늘과 번개의 주인이다.',
+     '이것이 마지막 시험이다. 너의 모든 것을 걸어라!'],
+   lines:{win:'이것이 왕의 힘이다.',foldWin:'물러서는 것도 용기라 할 수 있겠지.',lose:'…훌륭하다.',over:'아직 신의 자리는 이르다. 다시 오너라.',clear:'…인정하마. 오늘부터 너는 도박의 신이다. 올림포스에 온 것을 환영한다!',
+     phase1:'감히 짐을 이토록 몰아붙이다니…! 천둥이 너를 벌하리라!',phase2:'좋다, 왕의 모든 수를 보여 주마!',sk_bolt:'천벌을 받아라!',sk_morph:'짐은 무엇으로든 변할 수 있다.'},
+   style:{aggr:.5,bluff:.12,trap:.3,sizes:[.5,.75],phases:[{aggr:.5,bluff:.12,trap:.3,sizes:[.5,.75]},{aggr:.85,bluff:.3,trap:.05,sizes:[1,1.5,2]},{aggr:.6,bluff:.4,trap:.5,sizes:[.4,1,2]}],
+     taunts:{bluff:['왕 앞에서 떨리느냐?','하늘이 지켜보고 있다.'],trap:['짐의 손바닥 안이다.']}},
+   moods:{normal:['M90 116 Q100 119 110 116','M76 84 Q88 78 97 84 M103 84 Q112 78 124 84'],happy:['M89 115 Q100 122 111 115','M76 84 Q88 78 97 84 M103 84 Q112 78 124 84'],
+     sad:['M90 118 Q100 114 110 118','M76 82 L97 88 M103 88 L124 82'],think:['M91 116 L109 116','M76 84 Q88 79 97 84 M103 84 Q112 79 124 84']}},
 ];
-let level=0;const seenIntro={};
+const WX=[{id:'calm',name:'잔잔한 바다',m:1,ag:-.1},{id:'wave',name:'거친 파도',m:2,ag:.1},{id:'storm',name:'폭풍',m:3,ag:.3}];
+let level=0;const seenIntro={};let BB=20,weather=null,reviveUsed=false;
 /* ===== 패시브 스킬: 게임 시작 전에 하나 고름 ===== */
 const PASSIVES=[
   {id:'eye',name:'천리안',desc:'상대 패가 빨간색인지 검은색인지 보인다.',bad:'단계 시작 칩 -200'},
@@ -324,11 +492,13 @@ function stageStart(){
   if(passive==='pluto'){P[0].chips=RULES.startChips*2;log('플루토스의 금고: 시작 칩 2배!',true);fx('칩 2배!')}
   if(passive==='eye'){P[0].chips=RULES.startChips-200;log('천리안의 대가: 시작 칩 -200',true)}}
 function anxious(){return passive==='pluto'&&P[0].chips<=500} // 플루토스의 금고 부작용
-function beginPlay(){if(!passive)return pickPassive(()=>{stageStart();startHand()});stageStart();startHand()}
+function beginPlay(){const go=()=>{stageStart();startHand()};
+  const gear=()=>{if(mySkills.length>SLOTS)return pickLoadout(go);equipped=mySkills.slice();go()};
+  if(!passive)return pickPassive(gear);gear()}
 function pickPassive(done){
   $('pvList').innerHTML=PASSIVES.map((x,i)=>`<button class="pvc" data-p="${i}" ${x.id?'':'disabled'}><span class="pvi">${ICONS[x.id]||'?'}</span><b>${x.name}</b><span class="pvd">${x.desc}</span>${x.bad?`<span class="pvb">부작용: ${x.bad}</span>`:''}<em>패시브</em></button>`).join('');
   $('pv').classList.add('on');$('ctrl').innerHTML='<div class="wait">패시브 스킬을 하나 고르세요.</div>';
-  document.querySelectorAll('.pvc[data-p]').forEach(b=>b.onclick=()=>{const x=PASSIVES[+b.dataset.p];if(!x.id)return;passive=x.id;$('pv').classList.remove('on');log(`패시브 「${x.name}」 선택`,true);render();done()});
+  document.querySelectorAll('.pvc[data-p]').forEach(b=>b.onclick=()=>{const x=PASSIVES[+b.dataset.p];if(!x.id)return;passive=x.id;$('pv').classList.remove('on');$('lo').classList.remove('on');log(`패시브 「${x.name}」 선택`,true);render();done()});
   const f=document.querySelector('.pvc:not([disabled])');if(f)f.focus({preventScroll:true});
 }
 const COIN='<svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#f2c94c" stroke="#2a1a10" stroke-width="2.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="#a87414" stroke-width="2"/><path d="M24 15 L26.6 21 L33 21.3 L28 25.3 L29.8 31.5 L24 28 L18.2 31.5 L20 25.3 L15 21.3 L21.4 21Z" fill="#fff6cf" stroke="#a87414" stroke-width="1.2"/></svg>';
@@ -339,23 +509,52 @@ const tells={fold:0,faced:0}; // 내 플레이 성향(베팅을 받았을 때 �
 /* ===== 마나 & 스킬 ===== */
 const MANA_MAX=5;
 const SKILLS={
-  deal:{name:'밑장빼기',cost:3,desc:'내 패 한 장을 J·Q·K·A 중 무작위 카드로 바꾼다',
+  deal:{name:'밑장빼기',ic:'밑',cost:3,desc:'내 패 한 장을 J·Q·K·A 중 무작위 카드로 바꾼다',
     use(p,idx){const pool=deck.filter(c=>c.r>=11);if(!pool.length)return false;const c=pool[Math.random()*pool.length|0];deck.splice(deck.indexOf(c),1);p.hand[idx]={r:c.r,s:c.s,sw:true};return true}},
-  spear:{name:'파괴의 창',cost:4,target:'board',desc:'바닥 카드 한 장을 창으로 부수고 덱에서 새 카드로 바꾼다',
+  spear:{name:'파괴의 창',ic:'창',cost:4,target:'board',desc:'바닥 카드 한 장을 창으로 부수고 덱에서 새 카드로 바꾼다',
     use(p,idx){if(!deck.length||board.length<3||!board[idx])return false;const c=deck.pop();board[idx]={r:c.r,s:c.s,sw:true};return true}},
-  fate:{name:'모이라이의 실',cost:4,desc:'운명의 여신들이 실을 다시 잣는다: 내 패 한 장을 버리고 덱에서 새로 받는다',
+  charm:{name:'홀린 발걸음',ic:'홀',cost:3,instant:true,desc:'상대를 매혹한다: 이번 판 동안 상대는 레이즈할 수 없고, 베팅을 받아도 폴드하지 못해 무조건 콜해야 한다',
+    use(p){const o=P.find(q=>q!==p&&inHand(q));if(!o||o.charmed)return false;o.charmed=true;return true}},
+  forge:{name:'단조',ic:'단',cost:3,fxc:'red',desc:'망치로 내 패 한 장을 두드려 숫자를 1~3 올린다 (무늬는 그대로)',
+    use(p,idx){const c=p.hand[idx];if(!c||c.wild)return false;const op=[1,2,3].map(d=>c.r+d).filter(r=>r<=14).map(r=>deck.find(x=>x.r===r&&x.s===c.s)).filter(Boolean);if(!op.length)return false;const n=op[Math.random()*op.length|0];deck.splice(deck.indexOf(n),1);p.hand[idx]={r:n.r,s:n.s,sw:true};return true}},
+  drunk:{name:'한 잔 받아',ic:'잔',cost:3,instant:true,fxc:'purple',desc:'상대를 취하게 한다: 이번 판 동안 상대 화면의 카드가 흐릿하게 흔들려 잘 안 보이고 족보 표시도 사라진다',note:'상대가 술에 취했다',
+    use(p){const o=P.find(q=>q!==p&&inHand(q));if(!o||o.drunk)return false;o.drunk=true;return true}},
+  frost:{name:'혹한',ic:'혹',cost:3,instant:true,fxc:'blue',desc:'영원한 겨울: 이번 판 상대의 스킬이 얼어붙어 사용할 수 없고, 상대 마나가 1 줄어든다',note:'상대의 스킬이 얼어붙었다',
+    use(p){const o=P.find(q=>q!==p&&inHand(q));if(!o||o.frozen)return false;o.frozen=true;o.mana=Math.max(0,o.mana-1);return true}},
+  truth:{name:'진실의 빛',ic:'빛',cost:4,instant:true,fxc:'gold',desc:'태양의 섬광으로 상대 손패를 모두에게 드러낸다',note:'상대의 손패가 드러났다',
+    use(p){const o=P.find(q=>q!==p&&inHand(q));if(!o||o.exposed)return false;o.exposed=true;if(!o.human)o.show=true;else p.sees=true;return true}},
+  dead:{name:'망자의 카드',ic:'망',cost:3,target:'board',fxc:'dark',desc:'바닥 카드 한 장을 저승으로 뒤집어, 쇼다운 전까지 상대가 볼 수 없게 한다',
+    use(p,idx){const c=board[idx];if(!c||c.hid)return false;c.hid=true;c.hidBy=p.human?'me':'ai';return true}},
+  storm:{name:'폭풍우',ic:'폭',cost:5,instant:true,needBoard:true,fxc:'blue',desc:'바다를 뒤집는다: 지금 깔린 바닥 카드를 전부 새 카드로 바꾼다',note:'바닥 카드가 전부 뒤집혔다',
+    use(p){if(board.length<3||deck.length<board.length)return false;board=board.map(()=>{const c=deck.pop();return{r:c.r,s:c.s,sw:true}});return true}},
+  bolt:{name:'천벌의 번개',ic:'벼',cost:4,instant:true,fxc:'gold',desc:'번개로 상대의 마나를 모두 날려 버리고, 상대 손패 한 장을 무작위로 바꾼다',note:'상대의 마나가 사라지고 손패 한 장이 바뀌었다',
+    use(p){const o=P.find(q=>q!==p&&inHand(q));if(!o||!deck.length)return false;o.mana=0;const i=Math.random()*2|0;const c=deck.pop();o.hand[i]={r:c.r,s:c.s,sw:true};return true}},
+  morph:{name:'변신',ic:'변',cost:5,fxc:'purple',desc:'내 패 한 장을 무엇이든 될 수 있는 만능 카드(조커)로 변신시킨다',
+    use(p,idx){const c=p.hand[idx];if(!c||c.wild)return false;p.hand[idx]={wild:true,r:0,s:-1,sw:true};return true}},
+  fate:{name:'모이라이의 실',ic:'실',cost:4,desc:'운명의 여신들이 실을 다시 잣는다: 내 패 한 장을 버리고 덱에서 새로 받는다',
     use(p,idx){if(!deck.length)return false;const c=deck.pop();p.hand[idx]={r:c.r,s:c.s,sw:true};return true}},
-  swap:{name:'전체 교체',cost:5,when:'river',desc:'바닥에 깔린 5장을 전부 새 카드로 바꾼다',
+  swap:{name:'전체 교체',ic:'교',cost:5,when:'river',desc:'바닥에 깔린 5장을 전부 새 카드로 바꾼다',
     use(p){if(deck.length<5||board.length<5)return false;board=board.map(()=>{const c=deck.pop();return{r:c.r,s:c.s,sw:true}});return true}},
 };
 const mySkills=['fate']; // 주인공 고유 스킬(모이라이의 실) + 신을 이기고 얻은 스킬
 const stolen=new Set(); // 주인공이 빼앗은 신의 스킬
-function skillOf(p){const e=ENEMIES[level].skill;return p.human?mySkills:(e&&!stolen.has(e)?[e]:[])}
-function canSkill(p,k){const S=SKILLS[k];return p.mana>=S.cost&&!p.skillUsed&&inHand(p)&&stage<4&&(S.target!=='board'||board.length>=3)}
+const SLOTS=3;let equipped=[]; // 장착 슬롯: 보유 스킬 중 단계마다 최대 3개 장착
+function eSkills(E){return E.skills||(E.skill?[E.skill]:[])}
+function skillOf(p){return p.human?equipped:eSkills(ENEMIES[level]).filter(k=>!stolen.has(k))}
+function pickLoadout(done){
+  let sel=equipped.filter(k=>mySkills.includes(k));for(const k of mySkills){if(sel.length>=SLOTS)break;if(!sel.includes(k))sel.push(k)}
+  const draw=()=>{$('loList').innerHTML=mySkills.map(k=>{const S=SKILLS[k],on=sel.includes(k);return`<button class="pvc lo${on?' sel':''}" data-k="${k}" aria-pressed="${on}"><span class="pvi skb big">${S.ic}</span><b>${S.name}</b><span class="pvd">${S.desc}.</span><em>마나 ${S.cost}${S.when?' · 리버 공개 순간':''}</em></button>`}).join('');
+    $('loCnt').textContent=`장착 ${sel.length} / ${SLOTS}`;$('loGo').disabled=sel.length!==Math.min(SLOTS,mySkills.length);
+    document.querySelectorAll('#loList .lo').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sel.includes(k))sel=sel.filter(x=>x!==k);else if(sel.length<SLOTS)sel.push(k);draw()})};
+  draw();$('lo').classList.add('on');$('ctrl').innerHTML='<div class="wait">이번 단계에 가져갈 스킬을 고르세요.</div>';
+  $('loGo').onclick=()=>{if($('loGo').disabled)return;equipped=sel.slice();$('lo').classList.remove('on');log(`장착: ${equipped.map(k=>SKILLS[k].name).join(', ')}`,true);render();done()}}
+function canSkill(p,k){const S=SKILLS[k];return p.mana>=S.cost&&!p.skillUsed&&!p.frozen&&inHand(p)&&stage<4&&((S.target!=='board'&&!S.needBoard)||board.length>=3)&&(k!=='dead'||board.some(c=>!c.hid))&&(!['drunk','frost','truth','bolt'].includes(k)||P.some(q=>q!==p&&inHand(q)))&&(k!=='charm'||P.some(q=>q!==p&&inHand(q)&&!q.charmed&&!q.allIn))}
 function useSkill(p,k,idx){const S=SKILLS[k];if(!canSkill(p,k))return false;
   if(!S.use(p,idx))return false;p.mana-=S.cost;p.skillUsed=true;if(k==='deal')p.dealt=true;
-  log(k==='spear'?`${p.name}: ${S.name}! ${idx+1}번째 바닥 카드가 부서지고 ${cardText(board[idx])}(이)가 떨어졌다`:k==='swap'?`${p.name==='나'?'나':p.name}: ${S.name}! 바닥 카드 → ${board.map(cardText).join(' ')}`:p.human?`나: ${S.name}! ${idx===0?'왼쪽':'오른쪽'} 카드가 ${cardText(p.hand[idx])}(으)로 바뀌었다`:`${p.name}: ${S.name}! (카드 한 장이 몰래 바뀌었다…)`,true);
-  if(!p.human){p.last=S.name+'!';const d=$('dim');d.classList.remove('on','red');void d.offsetWidth;d.classList.add('on');if(k==='spear')d.classList.add('red')}fx(S.name+'!');render();return true}
+  log(S.instant&&S.note?`${p.human?'나':p.name}: ${S.name}! ${S.note}`:k==='dead'?`${p.human?'나':p.name}: ${S.name}! 바닥 카드 한 장이 저승으로 뒤집혔다`:k==='forge'&&p.human?`나: 단조! ${idx===0?'왼쪽':'오른쪽'} 카드가 ${cardText(p.hand[idx])}(으)로 벼려졌다`:k==='morph'&&p.human?`나: 변신! ${idx===0?'왼쪽':'오른쪽'} 카드가 만능 카드가 되었다`:k==='charm'?`${p.name}: ${S.name}! ${p.human?ENEMIES[level].name+'이(가)':'나는'} 매혹되었다 (이번 판 레이즈·폴드 불가)`:k==='spear'?`${p.name}: ${S.name}! ${idx+1}번째 바닥 카드가 부서지고 ${cardText(board[idx])}(이)가 떨어졌다`:k==='swap'?`${p.name==='나'?'나':p.name}: ${S.name}! 바닥 카드 → ${board.map(cardText).join(' ')}`:p.human?`나: ${S.name}! ${idx===0?'왼쪽':'오른쪽'} 카드가 ${cardText(p.hand[idx])}(으)로 바뀌었다`:`${p.name}: ${S.name}! (카드 한 장이 몰래 바뀌었다…)`,true);
+  if(!p.human){p.last=k==='charm'&&ENEMIES[level].lines.charm?ENEMIES[level].lines.charm:S.name+'!';const d=$('dim');d.classList.remove('on','red','pink','blue','gold','purple','dark');void d.offsetWidth;d.classList.add('on');if(k==='spear')d.classList.add('red');if(k==='charm')d.classList.add('pink');if(S.fxc)d.classList.add(S.fxc);const L=ENEMIES[level].lines;if(L['sk_'+k])p.last=L['sk_'+k]}
+  if(k==='drunk'&&P[0].drunk)$('scene').classList.add('drunk');
+  if(k==='charm')$('scene').classList.add('chm');fx(S.name+'!');render();return true}
 function later2(f,ms){setTimeout(f,ms)}
 function fx(t){const e=$('fx');if(!e)return;e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 const STAGES=['프리플랍','플랍','턴','리버','쇼다운'];
@@ -363,7 +562,7 @@ const CAT=['하이카드','원페어','투페어','트리플','스트레이트',
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('ko-KR');
 const rn=r=>RN[r]||String(r);
-const cardText=c=>rn(c.r)+SUITS[c.s];
+const cardText=c=>c.wild?'★':rn(c.r)+SUITS[c.s];
 
 function newDeck(){const d=[];for(let s=0;s<4;s++)for(let r=2;r<=14;r++)d.push({r,s});for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
 
@@ -387,13 +586,22 @@ function eval5(c){
   return[0,...rs];
 }
 function cmp(a,b){for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0}
-function best(cs){let b=null;const n=cs.length;
+function best(cs){const wi=cs.findIndex(c=>c.wild);if(wi>=0){const rest=cs.filter((_,i)=>i!==wi),used=new Set(rest.map(c=>c.r*4+c.s));let b=null;for(let s2=0;s2<4;s2++)for(let r=2;r<=14;r++){if(used.has(r*4+s2))continue;const v=best(rest.concat([{r,s:s2}]));if(!b||cmp(v,b)>0)b=v}return b}
+  return best0(cs)}
+function best0(cs){let b=null;const n=cs.length;
   for(let a=0;a<n;a++)for(let e=a+1;e<n;e++)for(let c=e+1;c<n;c++)for(let d=c+1;d<n;d++)for(let f=d+1;f<n;f++){const s=eval5([cs[a],cs[e],cs[c],cs[d],cs[f]]);if(!b||cmp(s,b)>0)b=s}
   return b}
 function handName(s){if(!s)return'-';if(s[0]===8&&s[1]===14)return'로열 플러시';
   const k=s[0];if(k===1)return`${rn(s[1])} 원페어`;if(k===2)return`${rn(s[1])}·${rn(s[2])} 투페어`;if(k===3)return`${rn(s[1])} 트리플`;if(k===7)return`${rn(s[1])} 포카드`;if(k===0)return`${rn(s[1])} 하이카드`;return CAT[k]}
+function equityVs(hole,opp,bd,iters){
+  const used=new Set([...hole,...opp,...bd].filter(c=>!c.wild).map(c=>c.r*4+c.s));const rest=[];
+  for(let s=0;s<4;s++)for(let r=2;r<=14;r++)if(!used.has(r*4+s))rest.push({r,s});
+  const need=5-bd.length;let win=0;
+  for(let it=0;it<iters;it++){let i=0;const b=bd.slice();for(let k=0;k<need;k++){const j=i+(Math.random()*(rest.length-i)|0);[rest[i],rest[j]]=[rest[j],rest[i]];b.push(rest[i++])}
+    const d=cmp(best(hole.concat(b)),best(opp.concat(b)));win+=d>0?1:d===0?.5:0}
+  return win/iters}
 function equity(hole,bd,nOpp,iters){
-  const used=new Set([...hole,...bd].map(c=>c.r*4+c.s));const rest=[];
+  const used=new Set([...hole,...bd].filter(c=>!c.wild).map(c=>c.r*4+c.s));const rest=[];
   for(let s=0;s<4;s++)for(let r=2;r<=14;r++)if(!used.has(r*4+s))rest.push({r,s});
   const need=5-bd.length;let win=0;
   for(let it=0;it<iters;it++){let i=0;const draw=()=>{const j=i+(Math.random()*(rest.length-i)|0);[rest[i],rest[j]]=[rest[j],rest[i]];return rest[i++]};
@@ -414,8 +622,8 @@ function log(t,hl){const d=document.createElement('div');d.textContent=t;if(hl)d
 
 function initGame(){
   clearTimeout(timer);if(dlg){clearInterval(dlg.typing);dlg=null;$('talk').classList.remove('on')}$('pv').classList.remove('on');$('ov').classList.remove('on');$('log').innerHTML='';
-  P=[{name:'나',human:true,chips:RULES.startChips,hand:[],bet:0,total:0,mana:0}];
-  const E=ENEMIES[level];$('scene').classList.remove('bz');P.push({name:E.name,human:false,hand:[],bet:0,total:0,mana:0,rage:0,berserkNow:false,berserkNext:false,chips:RULES.startChips,aggr:E.aggr,loose:E.loose,bluff:E.bluff});
+  P=[{name:'나',human:true,chips:RULES.startChips,hand:[],bet:0,total:0,mana:0,manaMax:MANA_MAX}];
+  const E=ENEMIES[level];$('scene').classList.remove('bz','drunk','chm','wx-storm','wx-wave');$('scene').className=$('scene').className.replace(/\bst-\S+/g,'').trim();if(E.scene)$('scene').classList.add('st-'+E.scene);reviveUsed=false;P.push({name:E.name,human:false,hand:[],bet:0,total:0,mana:0,manaMax:E.manaMax||MANA_MAX,manaGain:E.manaGain||1,interest:0,serious:false,wrath:0,tilt:0,grudge:0,phase:0,rage:0,berserkNow:false,berserkNext:false,chips:E.chips||RULES.startChips,aggr:E.aggr,loose:E.loose,bluff:E.bluff});
   drawEnemy(E);log(`${E.lv}단계: ${E.name} (${E.title})에게 도전합니다`,true);
   dealer=-1;handNo=0;tells.fold=0;tells.faced=0;board=[];stage=0;toAct=-1;waitingNext=false;render();
   if(E.intro&&!seenIntro[level]){seenIntro[level]=1;return playDialog(E.intro,beginPlay)}
@@ -424,9 +632,12 @@ function initGame(){
 
 function startHand(){
   result=null;
+  {const st=ENEMIES[level].style||{};if(st.moody&&P[1]){const jl=.4+(lastMeWin?.25:0);P[1].mood=Math.random()<jl?'jealous':'kind';P[1].shown=Math.random()<.2?(P[1].mood==='jealous'?'kind':'jealous'):P[1].mood}}
   if(rageOn()&&P[1]&&P[1].berserkNext&&P[1].chips>0){P[1].berserkNext=false;P[1].berserkNow=true;$('scene').classList.add('bz');later2(()=>fx('광폭화!'),80)}
   waitingNext=false;
-  P.forEach(p=>Object.assign(p,{out:p.chips<=0,allIn:false,bet:0,total:0,hand:[],acted:false,last:'',win:false,show:false,score:null,skillUsed:false,dealt:false,trapping:false}));
+  P.forEach(p=>Object.assign(p,{out:p.chips<=0,allIn:false,bet:0,total:0,hand:[],acted:false,last:'',win:false,show:false,score:null,skillUsed:false,dealt:false,trapping:false,charmed:false,drunk:false,frozen:false,sees:false,exposed:false,raised:false}));
+  $('scene').classList.remove('drunk');
+  $('scene').classList.remove('chm');
   P.forEach(p=>{p.folded=p.out;if(p.out)p.last='탈락'});
   if(P[0].out)return gameOver(false);
   const alive=P.filter(p=>!p.out);if(alive.length===1)return gameOver(true);
@@ -434,9 +645,12 @@ function startHand(){
   let sb,bb;
   if(alive.length===2){sb=dealer;bb=nextIdx(sb,p=>!p.out)}else{sb=nextIdx(dealer,p=>!p.out);bb=nextIdx(sb,p=>!p.out)}
   deck=newDeck();board=[];stage=0;
-  put(P[sb],RULES.sb);P[sb].last='SB';put(P[bb],RULES.bb);P[bb].last='BB';
+  {const E=ENEMIES[level];weather=null;let m=1;
+   if(E.weather){const r=Math.random();weather=r<.45?WX[0]:r<.8?WX[1]:WX[2];m=weather.m;log(`바다 날씨: ${weather.name}${m>1?` (블라인드 ${m}배)`:''}`,true)}
+   BB=RULES.bb*m;$('scene').classList.toggle('wx-storm',!!weather&&weather.id==='storm');$('scene').classList.toggle('wx-wave',!!weather&&weather.id==='wave')}
+  put(P[sb],BB/2);P[sb].last='SB';put(P[bb],BB);P[bb].last='BB';
   for(let r=0;r<2;r++)for(let k=1;k<=P.length;k++){const p=P[(dealer+k)%P.length];if(!p.out)p.hand.push(deck.pop())}
-  curBet=RULES.bb;minRaise=RULES.bb;toAct=nextIdx(bb,canAct);
+  curBet=BB;minRaise=BB;toAct=nextIdx(bb,canAct);
   log(`— ${handNo}번째 판 · 딜러 ${P[dealer].name} —`,true);
   hooks.onHandStart();
   render();later(step,450);
@@ -454,11 +668,13 @@ function step(){
 }
 
 function doAction(p,type,to){
-  if(p.human&&(toAct!==0||waitingNext||dlg||!canAct(p)))return; // 내 차례가 아닐 때 누른 버튼 무시
+  if(p.human&&(toAct!==0||waitingNext||dlg||!canAct(p)))return;
+  if(p.human&&p.charmed&&(type==='fold'||type==='raise'))return; // 매혹: 레이즈·폴드 불가 // 내 차례가 아닐 때 누른 버튼 무시
   if(p.human)$('ctrl').innerHTML='<div class="wait">\u00a0</div>';
   const need=curBet-p.bet;
   if(p.human&&need>0){tells.faced++;if(type==='fold')tells.fold++}
-  if(p.human&&type==='raise')addRage(8);
+  if(p.human&&type==='raise'){addRage(8);p.raised=true;addInterest(p.bet+p.chips<=to?35:15)}
+  if(p.human&&type==='check')humanChecked=stage;
   if(type==='fold'){p.folded=true;p.last='폴드'}
   else if(type==='check'){p.last='체크'}
   else if(type==='call'){const a=put(p,need);p.last=p.allIn?`올인 ${fmt(p.bet)}`:`콜 ${fmt(a)}`}
@@ -473,23 +689,26 @@ function doAction(p,type,to){
 
 function nextStreet(){
   P.forEach(p=>{p.bet=0;p.acted=false;if(canAct(p))p.last=''});
-  curBet=0;minRaise=RULES.bb;stage++;
+  curBet=0;minRaise=BB;stage++;
   if(stage===1)board.push(deck.pop(),deck.pop(),deck.pop());else if(stage<=3)board.push(deck.pop());
   if(stage>=4)return showdown();
   log(`[${STAGES[stage]}] ${board.map(cardText).join(' ')}`);
   toAct=nextIdx(dealer,canAct);render();
-  if(stage===3&&mySkills.includes('swap')&&canSkill(P[0],'swap'))return offerSwap(()=>later(step,350));
+  if(stage===3&&equipped.includes('swap')&&canSkill(P[0],'swap'))return offerSwap(()=>later(step,350));
   later(step,350);
 }
 function offerSwap(go){const S=SKILLS.swap;fx('리버 공개!');
   $('ctrl').innerHTML=`<div class="wait">마지막 카드가 공개됐어요. 「${S.name}」를 쓸까요? ${S.desc}. (마나 ${S.cost})</div><div class="row"><button class="btn b-skill" id="swY">✦ ${S.name}!</button><button class="btn" id="swN">그냥 진행</button></div>`;
   $('swY').onclick=()=>{useSkill(P[0],'swap');go()};$('swN').onclick=go}
 
-let result=null,lastActor=null;
+let result=null,lastActor=null,lastMeWin=false,humanChecked=-1,lastPot=0;
+function addInterest(n){const a=P[1],st=ENEMIES[level].style||{};if(!st.interest||!a||a.serious)return;a.interest=Math.min(100,(a.interest||0)+n);
+  if(a.interest>=100){a.serious=true;log(`${a.name}: “${ENEMIES[level].lines.serious}”`,true);a.last=ENEMIES[level].lines.serious;fx('진지 모드!')}}
 /* ===== 분노 게이지 (아레스) ===== */
 function rageOn(){return !!(ENEMIES[level].style||{}).rage}
 function addRage(n){const a=P[1];if(!rageOn()||!a||a.berserkNow||a.berserkNext)return;a.rage=Math.min(100,(a.rage||0)+n)} // 이번 판 결과 표시용
-function winUncontested(){result={names:[P.find(inHand).name],hand:null,amt:potTotal()};const w=P.find(inHand),a=potTotal();P.forEach(p=>{p.bet=0});w.chips+=a;w.win=true;log(`${w.name} 승리 +${fmt(a)} (모두 폴드)`,true);endHand()}
+function winUncontested(){result={names:[P.find(inHand).name],hand:null,amt:potTotal()};
+  {const E=ENEMIES[level],me=P[0],a=P[1];if(E.regret&&me.folded&&!a.folded&&me.hand.length===2){const vis=board.filter(c=>!c.hid||c.hidBy!=='ai');if(equityVs(me.hand,a.hand,board,150)>.62){result.say=E.lines.regret;log(`${a.name}: “${E.lines.regret}”`)}}}const w=P.find(inHand),a=potTotal();P.forEach(p=>{p.bet=0});w.chips+=a;w.win=true;log(`${w.name} 승리 +${fmt(a)} (모두 폴드)`,true);endHand()}
 
 function showdown(){
   stage=4;const live=P.filter(inHand);
@@ -508,16 +727,23 @@ function showdown(){
   live.forEach(p=>log(`${p.name}: ${p.hand.map(cardText).join(' ')} → ${handName(p.score)}`));
   won.forEach((g,w)=>log(`${w.name} 승리 +${fmt(g)} (${handName(w.score)})`,true));
   {const ws=[...won.keys()];result={names:ws.map(w=>w.name),hand:handName(ws[0].score),amt:[...won.values()].reduce((a,b)=>a+b,0),split:ws.length>1}}
+  {const E=ENEMIES[level],st=E.style||{},me=P[0],a=P[1];if(st.liar&&me.raised&&inHand(me)&&me.score&&me.score[0]===0){a.wrath=(a.wrath||0)+1;result.say=E.lines.liar;log(`${a.name}: “${E.lines.liar}”`,true)}}
   P.forEach(p=>{p.bet=0});hooks.onShowdown();endHand();
 }
 
 function endHand(){
+  lastMeWin=!!(P[0].win&&!P[1].win);lastPot=result?result.amt:0;
+  {const E=ENEMIES[level],st=E.style||{},a=P[1],me=P[0];
+   if(a.tilt>0)a.tilt--;if(a.grudge>0)a.grudge--;
+   if(st.tilt&&lastMeWin&&lastPot>=300){a.tilt=2;log(`${a.name}이(가) 흔들리고 있다…`)}
+   if(st.grudge&&lastMeWin&&lastPot>=300){a.grudge=2;a.last=E.lines.grudge;log(`${a.name}: “${E.lines.grudge}”`,true)}
+   if(E.revive&&me.chips<=0&&!reviveUsed&&a.chips>300){reviveUsed=true;a.chips-=300;me.chips+=300;log(`${a.name}: “${E.lines.revive}” (칩 300을 받았다)`,true);result=Object.assign(result||{},{say:E.lines.revive});fx('부활!')}}
   if(rageOn()){const a=P[1],me=P[0];
     if(a.berserkNow){a.berserkNow=false;a.rage=0;log('아레스의 광폭화가 끝났다',true);$('scene').classList.remove('bz')}
     else{ if(me.win&&!a.win)addRage(a.folded?20:30);
       if(a.rage>=100&&!a.berserkNext){a.berserkNext=true;log('아레스: “크아아아! 더는 못 참는다!!” 다음 판 광폭화!',true)}}}
-  {const me=P[0];if(passive==='tyche'&&!me.win&&P.some(q=>q.win)&&me.mana>0){me.mana--;log(`티케의 변덕: 나 마나 -1 (${me.mana}/${MANA_MAX})`)}}
-  P.forEach(p=>{if(p.win&&p.mana<MANA_MAX){const g=p.human&&passive==='tyche'?2:1;p.mana=Math.min(MANA_MAX,p.mana+g);log(`${p.name} 마나 +${g}${g>1?' (티케의 가호)':''} (${p.mana}/${MANA_MAX})`)}});
+  {const me=P[0];if(passive==='tyche'&&!me.win&&P.some(q=>q.win)&&me.mana>0){me.mana--;log(`티케의 변덕: 나 마나 -1 (${me.mana}/${me.manaMax})`)}}
+  P.forEach(p=>{const mx=p.manaMax||MANA_MAX;if(p.win&&p.mana<mx){const g=(p.manaGain||1)+(p.human&&passive==='tyche'?1:0);p.mana=Math.min(mx,p.mana+g);log(`${p.name} 마나 +${g}${p.human&&passive==='tyche'?' (티케의 가호)':''} (${p.mana}/${mx})`)}});
   P.forEach(p=>{if(p.chips<=0&&!p.human&&!p.out){log(`${p.name} 탈락!`,true)}});
   waitingNext=true;render();
   if(P[0].chips<=0)return later(()=>gameOver(false),1200);
@@ -528,9 +754,9 @@ function endHand(){
 function gameOver(win){
   waitingNext=false;render();
   const E=ENEMIES[level],nx=ENEMIES[level+1];
-  $('ovT').textContent=win?`${E.lv}단계 클리어!`:'패배';
-  let got='';if(win&&E.skill&&!mySkills.includes(E.skill)){mySkills.push(E.skill);stolen.add(E.skill);got=` ${E.name}의 스킬 「${SKILLS[E.skill].name}」을(를) 빼앗았다!`}
-  $('ovP').textContent=win?`${E.name}: “${E.lines.clear}” · ${handNo}판 만에 승리했어요.${got}`+(nx?'':' 다음 단계의 신은 아직 준비 중이라, 얻은 스킬로 처음부터 다시 해볼 수 있어요.'):`${E.name}: “${E.lines.over}” · ${handNo}판에서 칩을 모두 잃었어요.`;
+  $('ovT').textContent=win?(nx?`${E.lv}단계 클리어!`:'도박의 신 등극!'):'패배';
+  let got='';if(win){const nw=eSkills(E).filter(k=>!mySkills.includes(k));nw.forEach(k=>{mySkills.push(k);stolen.add(k)});if(nw.length)got=` ${E.name}의 스킬 ${nw.map(k=>`「${SKILLS[k].name}」`).join(', ')}을(를) 빼앗았다!`}
+  $('ovP').textContent=win?`${E.name}: “${E.lines.clear}” · ${handNo}판 만에 승리했어요.${got}`+(nx?'':' 🎉 모든 신을 꺾었어요! 당신이 새로운 도박의 신입니다. 얻은 스킬로 처음부터 다시 도전할 수 있어요.'):`${E.name}: “${E.lines.over}” · ${handNo}판에서 칩을 모두 잃었어요.`;
   $('ovB').textContent=win?(nx?`${nx.lv}단계 도전`:'처음부터 다시'):'다시 도전';
   $('ovB').onclick=()=>{if(win)level=nx?level+1:0;initGame()};
   $('ov').classList.add('on');$('ctrl').innerHTML='';
@@ -538,20 +764,43 @@ function gameOver(win){
 
 /* ===== 컴퓨터 상대 AI ===== */
 function aiAct(p){
-  const k=skillOf(p)[0];
-  if(k==='deal'&&canSkill(p,k)){const lo=Math.min(p.hand[0].r,p.hand[1].r);
-    if(lo<=10&&Math.random()<(stage===0?.7:.45)){const idx=p.hand[0].r<=p.hand[1].r?0:1;if(useSkill(p,k,idx))return later(()=>aiDecide(p),1700)}}
-  if(k==='spear'&&canSkill(p,k)&&board.length>=4){const opp=P.filter(q=>inHand(q)&&q!==p).length;
-    const base=equity(p.hand,board,opp,150);
-    if(base<.48){let bi=-1,bv=base;board.forEach((c,i)=>{const v=equity(p.hand,board.filter((_,j)=>j!==i),opp,140);if(v>bv){bv=v;bi=i}});
-      if(bi>=0&&bv-base>.04&&useSkill(p,k,bi))return later(()=>aiDecide(p),1700)}}
+  if(aiSkill(p))return later(()=>aiDecide(p),1700);
   aiDecide(p);
 }
+function aiEq(p,iters){const o=P.find(q=>q!==p&&inHand(q));const vis=board.filter(c=>!(c.hid&&c.hidBy==='me'));
+  if(p.sees&&o)return equityVs(p.hand,o.hand,vis,iters);
+  let e=equity(p.hand,vis,P.filter(q=>inHand(q)&&q!==p).length,iters);if(p.drunk)e=Math.max(0,Math.min(1,e+(Math.random()-.5)*.5));return e}
+function aiSkill(p){const R=Math.random,o=P.find(q=>q!==p&&inHand(q));if(!o)return false;
+  for(const k of skillOf(p)){if(!canSkill(p,k))continue;
+    if(k==='deal'){const lo=Math.min(p.hand[0].r,p.hand[1].r);if(lo<=10&&R()<(stage===0?.7:.45)&&useSkill(p,k,p.hand[0].r<=p.hand[1].r?0:1))return true;continue}
+    if(k==='forge'){const i=p.hand[0].r<=p.hand[1].r?0:1;if(p.hand[i].r<=11&&R()<.55&&useSkill(p,k,i))return true;continue}
+    if(k==='morph'){if(stage>=1){const e=aiEq(p,90);if(e<.55&&useSkill(p,k,p.hand[0].r<=p.hand[1].r?0:1))return true}continue}
+    if(k==='charm'){const eq=aiEq(p,130);if(((eq>=.62&&(stage>0||eq>=.7))||(p.mood==='jealous'&&stage>0&&R()<.12))&&useSkill(p,k))return true;continue}
+    if(k==='drunk'){if(!o.drunk&&stage<=1&&R()<.5&&useSkill(p,k))return true;continue}
+    if(k==='frost'){if(!o.frozen&&(o.mana>=3||R()<.25)&&useSkill(p,k))return true;continue}
+    if(k==='truth'){if(stage>=2&&!o.exposed&&R()<.6&&useSkill(p,k))return true;continue}
+    if(k==='dead'){if(stage>=1&&stage<=2&&R()<.35){let bi=-1,br=0;board.forEach((c,i)=>{if(!c.hid&&c.r>br){br=c.r;bi=i}});if(bi>=0&&useSkill(p,k,bi))return true}continue}
+    if(k==='storm'){if(board.length>=4&&aiEq(p,120)<.35&&useSkill(p,k))return true;continue}
+    if(k==='bolt'){if((o.mana>=4||(stage>=1&&aiEq(p,90)<.4))&&R()<.7&&useSkill(p,k))return true;continue}
+    if(k==='spear'&&board.length>=4){const opp=1;const base=aiEq(p,150);
+      if(base<.48){let bi=-1,bv=base;board.forEach((c,i)=>{const v=equity(p.hand,board.filter((_,j)=>j!==i),opp,140);if(v>bv){bv=v;bi=i}});
+        if(bi>=0&&bv-base>.04&&useSkill(p,k,bi))return true}continue}
+  }
+  return false}
 function aiDecide(p){
+  if(p.charmed){return doAction(p,curBet-p.bet>0?'call':'check')}
   if(p.berserkNow){const mx=p.bet+p.chips;if(mx>curBet){doAction(p,'raise',mx);p.last+=' · 전부 다 쓸어버리겠다!!';render();return}return doAction(p,'call')}
-  const E=ENEMIES[level],st=E.style||{};
+  const E=ENEMIES[level];let st=E.style||{};if(st.moody)st=Object.assign({},st,st[p.mood==='jealous'?'jealous':'kind']);
+  if(st.interest&&p.serious)st=Object.assign({},st,st.serious);
+  if(st.phases){const ph=p.chips>=2000?0:p.chips>=1000?1:2;if(ph!==p.phase){p.phase=ph;if(ph>0&&E.lines['phase'+ph]){p.last=E.lines['phase'+ph];log(`${p.name}: “${E.lines['phase'+ph]}”`,true);fx(ph===1?'천둥의 분노!':'왕의 모든 수!')}}st=Object.assign({},st,st.phases[ph])}
+  if(st.weather&&weather)st=Object.assign({},st,{aggr:(st.aggr||.5)+weather.ag});
+  if(p.tilt>0)st=Object.assign({},st,{bluff:(st.bluff||.1)+.2,tight:false});
+  if(p.grudge>0)st=Object.assign({},st,{aggr:(st.aggr||.5)+.4,sizes:[.75,1,1.3]});
+  if(p.wrath>0)st=Object.assign({},st,{aggr:Math.min(.95,(st.aggr||.5)+.15*p.wrath)});
+  if(st.impatient)st=Object.assign({},st,{aggr:Math.min(.95,(st.aggr||.5)+stage*.08)});
+  if(st.chaos&&!p.serious&&stage===0&&Math.random()<.03&&p.bet+p.chips>curBet){doAction(p,'raise',p.bet+p.chips);p.last+=' · 에라 모르겠다~ 올인!';render();return}
   const need=curBet-p.bet,opp=P.filter(q=>inHand(q)&&q!==p).length;
-  const eq=equity(p.hand,board,opp,stage===0?120:160);
+  const eq=aiEq(p,stage===0?120:160);
   const rel=Math.min(1,eq*(opp+1)/2);          // 1:1이면 승률 그대로
   const pot=potTotal(),odds=need/(pot+need),R=Math.random;
   const maxTo=p.bet+p.chips,canRaise=maxTo>curBet,step10=v=>Math.round(v/10)*10;
@@ -566,21 +815,25 @@ function aiDecide(p){
   const say=t=>{if(t&&R()<.6){p.last+=` · ${t}`;log(`${p.name}: “${t}”`);render()}};
   const T=st.taunts||{};const pick=a=>a&&a[R()*a.length|0];
   if(need===0){
+    if(st.stab&&humanChecked===stage&&canRaise&&R()<.8){doAction(p,'raise',raiseTo(size()));return}
+    if(st.honest&&rel<.6){doAction(p,'check');return}
     if(rel>=.7){ if(canRaise&&R()>(st.trap||0)){doAction(p,'raise',raiseTo(size()));return}
       p.trapping=true;doAction(p,'check');return }          // 강한 패로 체크: 함정
     if(rel>=.5&&canRaise&&R()<aggr*.6){doAction(p,'raise',raiseTo(.4));return}
-    if(canRaise&&R()<bluffP){doAction(p,'raise',raiseTo(size()));say(pick(T.bluff));return}
+    if(canRaise&&!st.honest&&R()<bluffP){doAction(p,'raise',raiseTo(size()));say(pick(T.bluff));return}
     doAction(p,'check');return;
   }
   const allInCall=need>=p.chips;
+  if(st.petty&&need>pot*.6&&rel<.7)return doAction(p,'fold');
+  if(st.tight&&rel<.5&&eq<odds*1.25)return doAction(p,'fold');
   if(allInCall&&!(rel>=.5&&eq>=odds*1.1))return doAction(p,'fold');
   if(p.trapping&&rel>=.6&&canRaise){p.trapping=false;doAction(p,'raise',raiseTo(Math.max(1,size())));say(pick(T.trap));return}
   if(rel>=.78){ if(canRaise&&R()<aggr){doAction(p,'raise',raiseTo(size()));return} return doAction(p,'call') }
   if(rel>=.6){ if(canRaise&&R()<aggr*.35){doAction(p,'raise',raiseTo(size()));return} return doAction(p,'call') }
   if(eq>=odds*(1.05-rf*.45)||(rel>=.42-rf*.15&&need<=pot*(.5+rf))){
-    if(canRaise&&stage<3&&R()<bluffP*.4){doAction(p,'raise',raiseTo(size()));say(pick(T.bluff));return}
+    if(canRaise&&!st.honest&&stage<3&&R()<bluffP*.4){doAction(p,'raise',raiseTo(size()));say(pick(T.bluff));return}
     return doAction(p,'call') }
-  if(canRaise&&need<pot&&R()<bluffP*.35){doAction(p,'raise',raiseTo(size()));say(pick(T.bluff));return}
+  if(canRaise&&!st.honest&&need<pot&&R()<bluffP*.35){doAction(p,'raise',raiseTo(size()));say(pick(T.bluff));return}
   doAction(p,'fold');
 }
 
@@ -588,7 +841,176 @@ function aiDecide(p){
 const MOUTH={normal:'M90 113 Q100 119 110 110',happy:'M88 110 Q100 126 112 110 Q100 114 88 110',sad:'M90 117 Q100 110 110 117',think:'M93 114 Q100 113 107 115'};
 const BROW={normal:'M78 82 Q88 77 96 80 M104 80 Q112 77 122 82',happy:'M78 80 Q88 75 96 79 M104 79 Q112 75 122 80',sad:'M78 79 Q88 80 96 84 M104 84 Q112 80 122 79',think:'M78 83 Q88 80 96 82 M104 80 Q112 75 122 79'};
 let lastMood='';
-const ART={'아레스':`<svg viewBox="0 0 200 200" aria-label="아레스">
+const ART={'헤파이스토스':`<svg viewBox="0 0 200 200" aria-label="헤파이스토스"><g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 200 Q16 146 66 136 L134 136 Q184 146 188 200Z" fill="#c98b62"/>
+<path d="M58 200 Q60 158 76 146 L124 146 Q140 158 142 200Z" fill="#6b4a2e"/><path d="M76 146 L70 136 M124 146 L130 136" fill="none" stroke-width="3" stroke="#3a2a1a"/>
+<circle cx="88" cy="170" r="3" fill="#b0a090"/><circle cx="112" cy="170" r="3" fill="#b0a090"/>
+<ellipse cx="40" cy="176" rx="9" ry="5" fill="#3a2a22" opacity=".5" stroke="none"/><ellipse cx="160" cy="168" rx="7" ry="4" fill="#3a2a22" opacity=".5" stroke="none"/>
+<path d="M89 110 L88 138 Q100 143 112 138 L111 110Z" fill="#c98b62"/><path d="M89 118 Q100 126 111 118 L111 127 Q100 132 89 127Z" fill="#a86e48" stroke="none"/>
+<path d="M66 90 Q64 58 98 56 Q134 56 134 92 Q136 112 120 124 Q100 132 82 124 Q64 114 66 90Z" fill="#c98b62"/>
+<path d="M118 64 Q134 76 134 94 Q133 112 120 124 Q127 104 124 88Z" fill="#a86e48" stroke="none"/>
+<path d="M70 104 Q66 124 82 138 Q100 146 118 138 Q134 124 130 104 Q124 118 112 120 Q100 112 88 120 Q76 118 70 104Z" fill="#2e2018"/>
+<path d="M78 122 Q84 130 90 126 M108 128 Q116 132 122 124" fill="none" stroke="#5a4232" stroke-width="1.4"/>
+<path d="M66 82 Q62 52 90 46 Q112 40 130 54 Q140 66 134 84 Q128 70 116 70 Q120 62 110 60 Q104 70 92 66 Q88 74 76 72 Q70 76 66 82Z" fill="#2e2018"/>
+<ellipse cx="86" cy="91" rx="7.5" ry="5.6" fill="#fff"/><g stroke="none"><circle cx="86" cy="91.4" r="4" fill="#5a3a1a"/><circle cx="86" cy="91.6" r="1.8" fill="#120a06"/><circle cx="84.6" cy="89.8" r="1.1" fill="#fff"/></g><path d="M78.5 90 Q86 83.60000000000001 93.5 90" fill="none" stroke-width="2.4"/><ellipse cx="113" cy="94" rx="5" ry="3.6" fill="#fff"/><g stroke="none"><circle cx="113" cy="94.4" r="2.6" fill="#5a3a1a"/><circle cx="113" cy="94.6" r="1.2" fill="#120a06"/><circle cx="112.1" cy="93.2" r="0.7" fill="#fff"/></g><path d="M108 93 Q113 88.60000000000001 118 93" fill="none" stroke-width="2.4"/>
+<path id="brow" d="M74 82 Q90 78 98 84 Q106 80 124 84" fill="none" stroke-width="5"/>
+<path d="M99 92 Q90 104 92 110 Q100 116 108 110 Q110 102 101 92Z" fill="#d46a4e"/>
+<circle cx="104" cy="104" r="2" fill="#f0a080" stroke="none"/>
+<path id="mouth" d="M90 118 Q100 115 110 119" fill="none" stroke-width="2.6"/>
+<path d="M94 118 L94 122 L98 121 Z" fill="#f2e6c0" stroke-width="1.2"/>
+<ellipse cx="78" cy="102" rx="5" ry="3" fill="#3a2a22" opacity=".45" stroke="none"/><ellipse cx="124" cy="80" rx="4" ry="2.5" fill="#3a2a22" opacity=".4" stroke="none"/>
+<path d="M118 98 Q124 100 126 106" fill="none" stroke="#8a4030" stroke-width="2"/>
+<rect x="150" y="118" width="26" height="16" rx="2" fill="#6e6e74"/><rect x="159" y="134" width="7" height="66" rx="2" fill="#7a4a24"/>
+<path d="M150 122 L176 122" fill="none" stroke="#9a9aa2" stroke-width="2"/>
+<path d="M152 154 Q152 145 162 145 Q173 145 173 156 Q173 167 162 169 Q152 167 152 154Z" fill="#c98b62"/><path d="M153 153 L172 153 M153 159.5 L172 159.5" fill="none" stroke-width="1.3"/></g></svg>`,'디오니소스':`<svg viewBox="0 0 200 200" aria-label="디오니소스"><g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M64 92 Q58 56 100 50 Q142 56 136 92 Q140 106 132 116 L68 116 Q60 106 64 92Z" fill="#3a2418"/>
+<path d="M18 200 Q24 150 68 140 L132 140 Q176 150 182 200Z" fill="#f2c4a0"/>
+<path d="M44 200 Q48 160 70 146 Q100 154 130 146 Q152 160 156 200Z" fill="#7b3fa0"/>
+<path d="M70 146 Q96 168 136 200 L112 200 Q88 176 72 152Z" fill="#a46ac8"/>
+<path d="M89 112 L88 140 Q100 145 112 140 L111 112Z" fill="#f2c4a0"/><path d="M89 120 Q100 128 111 120 L111 129 Q100 134 89 129Z" fill="#dba27c" stroke="none"/>
+<path d="M70 88 Q70 60 100 58 Q130 60 130 88 Q131 110 116 121 Q100 129 84 121 Q69 110 70 88Z" fill="#f2c4a0"/>
+<path d="M115 64 Q130 76 130 92 Q129 110 116 121 Q123 104 121 88Z" fill="#dba27c" stroke="none"/>
+<ellipse cx="82" cy="104" rx="8" ry="5" fill="#e8506a" opacity=".55" stroke="none"/><ellipse cx="118" cy="104" rx="8" ry="5" fill="#e8506a" opacity=".55" stroke="none"/>
+<path d="M68 84 Q70 58 100 56 Q130 58 132 84 Q126 72 120 72 Q122 80 112 74 Q108 82 100 74 Q92 82 88 74 Q78 80 80 72 Q72 74 68 84Z" fill="#3a2418"/>
+<circle cx="70" cy="62" r="4.4" fill="#7b3fa0"/><circle cx="76" cy="68" r="4.4" fill="#7b3fa0"/><circle cx="66" cy="70" r="4.4" fill="#7b3fa0"/><circle cx="130" cy="62" r="4.4" fill="#7b3fa0"/><circle cx="124" cy="68" r="4.4" fill="#7b3fa0"/><circle cx="134" cy="70" r="4.4" fill="#7b3fa0"/><path d="M84 52 q-7 -6 -2 -12 q4 4 9 1 q-1 8 -7 11z" fill="#5a9e4b" stroke-width="1.4"/><path d="M100 48 q-7 -6 -2 -12 q4 4 9 1 q-1 8 -7 11z" fill="#5a9e4b" stroke-width="1.4"/><path d="M116 52 q-7 -6 -2 -12 q4 4 9 1 q-1 8 -7 11z" fill="#5a9e4b" stroke-width="1.4"/><path d="M92 50 q-7 -6 -2 -12 q4 4 9 1 q-1 8 -7 11z" fill="#5a9e4b" stroke-width="1.4"/><path d="M108 50 q-7 -6 -2 -12 q4 4 9 1 q-1 8 -7 11z" fill="#5a9e4b" stroke-width="1.4"/>
+<ellipse cx="88" cy="93" rx="7" ry="4.6" fill="#fff"/><g stroke="none"><circle cx="88" cy="93.4" r="3.6" fill="#6a3a8a"/><circle cx="88" cy="93.6" r="1.6" fill="#120a06"/><circle cx="86.7" cy="91.9" r="1.0" fill="#fff"/></g><ellipse cx="112" cy="93" rx="7" ry="4.6" fill="#fff"/><g stroke="none"><circle cx="112" cy="93.4" r="3.6" fill="#6a3a8a"/><circle cx="112" cy="93.6" r="1.6" fill="#120a06"/><circle cx="110.7" cy="91.9" r="1.0" fill="#fff"/></g>
+<path d="M80.5 92 Q88 89.5 95.5 92 Q88 87 80.5 92Z M104.5 92 Q112 89.5 119.5 92 Q112 87 104.5 92Z" fill="#f2c4a0"/>
+<path d="M80 91.5 Q88 89 96 91.5 M104 91.5 Q112 89 120 91.5" fill="none" stroke-width="2.4"/>
+<path id="brow" d="M78 80 Q88 76 96 80 M104 80 Q112 76 122 80" fill="none" stroke-width="2.8"/>
+<path d="M100 97 Q99 103 96 106 Q100 108 104 106" fill="none" stroke-width="1.6"/>
+<path id="mouth" d="M88 111 Q100 124 112 111" fill="none" stroke-width="2.8"/>
+
+<path d="M140 124 L180 124 Q176 140 160 142 Q144 140 140 124Z" fill="#d4a84a"/><path d="M143 126 L177 126 Q174 134 160 135 Q146 134 143 126Z" fill="#9a1430" stroke="none"/>
+<rect x="157" y="142" width="6" height="14" fill="#d4a84a"/><ellipse cx="160" cy="158" rx="9" ry="3" fill="#d4a84a"/>
+<path d="M141 124 Q134 120 136 116 M179 124 Q186 120 184 116" fill="none" stroke-width="1.8"/>
+<path d="M150 164 Q150 155 160 155 Q171 155 171 166 Q171 177 160 179 Q150 177 150 164Z" fill="#f2c4a0"/><path d="M151 163 L170 163 M151 169.5 L170 169.5" fill="none" stroke-width="1.3"/></g></svg>`,'데메테르':`<svg viewBox="0 0 200 200" aria-label="데메테르"><g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#e8f4ff" stroke-width="1.2" opacity=".9"><path d="M26 40 L34 40 M30 36 L30 44 M27 37 L33 43 M27 43 L33 37"/></g><g stroke="#e8f4ff" stroke-width="1.2" opacity=".9"><path d="M166 52 L174 52 M170 48 L170 56 M167 49 L173 55 M167 55 L173 49"/></g><g stroke="#e8f4ff" stroke-width="1.2" opacity=".9"><path d="M42 120 L50 120 M46 116 L46 124 M43 117 L49 123 M43 123 L49 117"/></g><g stroke="#e8f4ff" stroke-width="1.2" opacity=".9"><path d="M174 110 L182 110 M178 106 L178 114 M175 107 L181 113 M175 113 L181 107"/></g><g stroke="#e8f4ff" stroke-width="1.2" opacity=".9"><path d="M20 84 L28 84 M24 80 L24 88 M21 81 L27 87 M21 87 L27 81"/></g><g stroke="#e8f4ff" stroke-width="1.2" opacity=".9"><path d="M150 30 L158 30 M154 26 L154 34 M151 27 L157 33 M151 33 L157 27"/></g>
+<path d="M66 96 Q60 60 100 54 Q140 60 134 96 Q140 120 136 140 L64 140 Q60 120 66 96Z" fill="#6b4a32"/>
+<path d="M20 200 Q26 152 70 142 L130 142 Q174 152 180 200Z" fill="#f0d0bc"/>
+<path d="M40 200 Q44 160 68 147 L100 160 L132 147 Q156 160 160 200Z" fill="#3f7a6a"/>
+<path d="M62 150 Q80 146 70 142 Q100 138 130 142 Q120 146 138 150" fill="none" stroke="#e8f4ff" stroke-width="3" opacity=".9"/>
+<path d="M68 147 L100 160 L132 147" fill="none" stroke="#d8c070" stroke-width="2"/>
+<path d="M89 112 L88 141 Q100 146 112 141 L111 112Z" fill="#f0d0bc"/><path d="M89 120 Q100 128 111 120 L111 129 Q100 134 89 129Z" fill="#d9b09a" stroke="none"/>
+<path d="M72 88 Q72 60 100 58 Q128 60 128 88 Q128 110 113 121 Q100 128 87 121 Q72 110 72 88Z" fill="#f0d0bc"/>
+<path d="M114 64 Q128 76 128 92 Q127 110 113 121 Q121 104 120 88Z" fill="#d9b09a" stroke="none"/>
+<path d="M72 86 Q70 60 100 57 Q130 60 128 86 Q122 68 100 68 Q78 68 72 86Z" fill="#6b4a32"/>
+<g transform="rotate(-40 100 62)"><path d="M100 62 L100 34" fill="none" stroke="#b8902e" stroke-width="1.6"/><ellipse cx="97.4" cy="38" rx="2.4" ry="4" transform="rotate(-20 97.4 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="38" rx="2.4" ry="4" transform="rotate(20 102.6 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="44" rx="2.4" ry="4" transform="rotate(-20 97.4 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="44" rx="2.4" ry="4" transform="rotate(20 102.6 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="50" rx="2.4" ry="4" transform="rotate(-20 97.4 50)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="50" rx="2.4" ry="4" transform="rotate(20 102.6 50)" fill="#e3c060" stroke-width="1"/></g><g transform="rotate(-20 100 62)"><path d="M100 62 L100 34" fill="none" stroke="#b8902e" stroke-width="1.6"/><ellipse cx="97.4" cy="38" rx="2.4" ry="4" transform="rotate(-20 97.4 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="38" rx="2.4" ry="4" transform="rotate(20 102.6 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="44" rx="2.4" ry="4" transform="rotate(-20 97.4 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="44" rx="2.4" ry="4" transform="rotate(20 102.6 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="50" rx="2.4" ry="4" transform="rotate(-20 97.4 50)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="50" rx="2.4" ry="4" transform="rotate(20 102.6 50)" fill="#e3c060" stroke-width="1"/></g><g transform="rotate(0 100 62)"><path d="M100 62 L100 34" fill="none" stroke="#b8902e" stroke-width="1.6"/><ellipse cx="97.4" cy="38" rx="2.4" ry="4" transform="rotate(-20 97.4 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="38" rx="2.4" ry="4" transform="rotate(20 102.6 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="44" rx="2.4" ry="4" transform="rotate(-20 97.4 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="44" rx="2.4" ry="4" transform="rotate(20 102.6 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="50" rx="2.4" ry="4" transform="rotate(-20 97.4 50)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="50" rx="2.4" ry="4" transform="rotate(20 102.6 50)" fill="#e3c060" stroke-width="1"/></g><g transform="rotate(20 100 62)"><path d="M100 62 L100 34" fill="none" stroke="#b8902e" stroke-width="1.6"/><ellipse cx="97.4" cy="38" rx="2.4" ry="4" transform="rotate(-20 97.4 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="38" rx="2.4" ry="4" transform="rotate(20 102.6 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="44" rx="2.4" ry="4" transform="rotate(-20 97.4 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="44" rx="2.4" ry="4" transform="rotate(20 102.6 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="50" rx="2.4" ry="4" transform="rotate(-20 97.4 50)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="50" rx="2.4" ry="4" transform="rotate(20 102.6 50)" fill="#e3c060" stroke-width="1"/></g><g transform="rotate(40 100 62)"><path d="M100 62 L100 34" fill="none" stroke="#b8902e" stroke-width="1.6"/><ellipse cx="97.4" cy="38" rx="2.4" ry="4" transform="rotate(-20 97.4 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="38" rx="2.4" ry="4" transform="rotate(20 102.6 38)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="44" rx="2.4" ry="4" transform="rotate(-20 97.4 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="44" rx="2.4" ry="4" transform="rotate(20 102.6 44)" fill="#e3c060" stroke-width="1"/><ellipse cx="97.4" cy="50" rx="2.4" ry="4" transform="rotate(-20 97.4 50)" fill="#e3c060" stroke-width="1"/><ellipse cx="102.6" cy="50" rx="2.4" ry="4" transform="rotate(20 102.6 50)" fill="#e3c060" stroke-width="1"/></g>
+<ellipse cx="88" cy="92" rx="7" ry="4.4" fill="#fff"/><g stroke="none"><circle cx="88" cy="92.4" r="3.4" fill="#5a8aa0"/><circle cx="88" cy="92.6" r="1.5" fill="#120a06"/><circle cx="86.8" cy="91.0" r="1.0" fill="#fff"/></g><path d="M81 91 Q88 85.8 95 91" fill="none" stroke-width="2.4"/><ellipse cx="112" cy="92" rx="7" ry="4.4" fill="#fff"/><g stroke="none"><circle cx="112" cy="92.4" r="3.4" fill="#5a8aa0"/><circle cx="112" cy="92.6" r="1.5" fill="#120a06"/><circle cx="110.8" cy="91.0" r="1.0" fill="#fff"/></g><path d="M105 91 Q112 85.8 119 91" fill="none" stroke-width="2.4"/>
+<path id="brow" d="M78 83 L96 87 M104 87 L122 83" fill="none" stroke="#4a3222" stroke-width="3"/>
+<path d="M82 98 Q88 100 94 98 M106 98 Q112 100 118 98" fill="none" stroke="#c9a090" stroke-width="1.2"/>
+<path d="M100 96 Q99 102 97 105 Q100 107 103 105" fill="none" stroke-width="1.5"/>
+<path id="mouth" d="M92 116 Q100 113 108 116" fill="none" stroke="#a04050" stroke-width="2.6"/>
+<path d="M150 200 L156 112" fill="none" stroke="#7a5a2a" stroke-width="4"/><path d="M156 112 Q176 104 178 124 Q170 114 157 118Z" fill="#c8ccd4"/>
+<path d="M145 160 Q145 151 155 151 Q166 151 166 162 Q166 173 155 175 Q145 173 145 160Z" fill="#f0d0bc"/><path d="M146 159 L165 159 M146 165.5 L165 165.5" fill="none" stroke-width="1.3"/></g></svg>`,'헬리오스':`<svg viewBox="0 0 200 200" aria-label="헬리오스"><g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="74" r="64" fill="#ffe27a" opacity=".35" stroke="none"/>
+<path d="M70.0 62.0 L48.0 62.0 L70.5 56.6Z" fill="#ffd34a"/><path d="M72.3 50.5 L52.0 42.1 L74.8 45.7Z" fill="#ffd34a"/><path d="M78.8 40.8 L63.2 25.2 L82.9 37.3Z" fill="#ffd34a"/><path d="M88.5 34.3 L80.1 14.0 L93.7 32.7Z" fill="#ffd34a"/><path d="M100.0 32.0 L100.0 10.0 L105.4 32.5Z" fill="#ffd34a"/><path d="M111.5 34.3 L119.9 14.0 L116.3 36.8Z" fill="#ffd34a"/><path d="M121.2 40.8 L136.8 25.2 L124.7 44.9Z" fill="#ffd34a"/><path d="M127.7 50.5 L148.0 42.1 L129.3 55.7Z" fill="#ffd34a"/><path d="M130.0 62.0 L152.0 62.0 L129.5 67.4Z" fill="#ffd34a"/>
+<path d="M18 200 Q24 150 68 140 L132 140 Q176 150 182 200Z" fill="#f2c79a"/>
+<path d="M36 200 Q40 156 70 144 L130 144 Q160 156 164 200Z" fill="#f4efe4"/>
+<path d="M54 150 Q100 166 146 150 L150 166 Q100 182 50 166Z" fill="#e3b23c"/>
+<circle cx="100" cy="164" r="8" fill="#ffd34a"/>
+<path d="M89 112 L88 140 Q100 145 112 140 L111 112Z" fill="#f2c79a"/><path d="M89 120 Q100 128 111 120 L111 129 Q100 134 89 129Z" fill="#d9a57a" stroke="none"/>
+<path d="M71 88 Q71 60 100 58 Q129 60 129 88 Q129 110 114 120 Q100 128 86 120 Q71 110 71 88Z" fill="#f2c79a"/>
+<path d="M115 64 Q129 76 129 92 Q128 110 114 120 Q122 104 121 88Z" fill="#d9a57a" stroke="none"/>
+<path d="M70 86 Q68 58 100 54 Q132 58 130 86 Q126 72 116 70 L112 76 L106 68 L100 76 L94 68 L88 76 L84 70 Q74 72 70 86Z" fill="#e8a628"/>
+<path d="M72 66 Q100 52 128 66 L126 72 Q100 60 74 72Z" fill="#ffd34a"/>
+<ellipse cx="88" cy="92" rx="7" ry="5" fill="#fff"/><g stroke="none"><circle cx="88" cy="92.4" r="3.8" fill="#d08a10"/><circle cx="88" cy="92.6" r="1.7" fill="#120a06"/><circle cx="86.7" cy="90.9" r="1.1" fill="#fff"/></g><path d="M81 91 Q88 85.2 95 91" fill="none" stroke-width="2.4"/><ellipse cx="112" cy="92" rx="7" ry="5" fill="#fff"/><g stroke="none"><circle cx="112" cy="92.4" r="3.8" fill="#d08a10"/><circle cx="112" cy="92.6" r="1.7" fill="#120a06"/><circle cx="110.7" cy="90.9" r="1.1" fill="#fff"/></g><path d="M105 91 Q112 85.2 119 91" fill="none" stroke-width="2.4"/>
+<path id="brow" d="M77 83 L97 85 M103 85 L123 83" fill="none" stroke="#8a5a10" stroke-width="3.4"/>
+<path d="M100 95 L98 105 L102 105" fill="none" stroke-width="1.6"/>
+<path id="mouth" d="M90 115 L110 115" fill="none" stroke-width="2.6"/>
+<path d="M86 121 Q100 130 114 121" fill="none" stroke="#c48a5a" stroke-width="1.2"/></g></svg>`,'하데스':`<svg viewBox="0 0 200 200" aria-label="하데스"><g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="100" r="96" fill="#0d0a14" opacity=".75" stroke="none"/>
+<path d="M30 70 Q50 40 70 60 Q60 30 100 24 Q140 30 130 60 Q150 40 170 70 Q160 100 150 130 L50 130 Q40 100 30 70Z" fill="#1a1426" opacity=".9" stroke="none"/>
+<path d="M14 200 Q20 146 66 136 L134 136 Q180 146 186 200Z" fill="#1c1824"/>
+<path d="M66 136 Q100 160 134 136 Q120 170 100 176 Q80 170 66 136Z" fill="#2a2236"/>
+<path d="M40 200 Q50 170 66 150 M160 200 Q150 170 134 150" fill="none" stroke="#3a3048" stroke-width="2"/>
+<path d="M89 110 L88 136 Q100 141 112 136 L111 110Z" fill="#b9b4c4"/><path d="M89 118 Q100 126 111 118 L111 127 Q100 132 89 127Z" fill="#948fa4" stroke="none"/>
+<path d="M71 88 Q71 60 100 58 Q129 60 129 88 Q129 108 114 118 Q100 124 86 118 Q71 108 71 88Z" fill="#b9b4c4"/>
+<path d="M114 64 Q129 76 129 92 Q128 108 114 118 Q122 102 121 88Z" fill="#948fa4" stroke="none"/>
+<path d="M72 98 Q70 132 100 146 Q130 132 128 98 Q122 116 112 116 Q100 110 88 116 Q78 116 72 98Z" fill="#141018"/>
+<path d="M68 86 Q66 56 100 52 Q134 56 132 86 Q126 70 100 68 Q74 70 68 86Z" fill="#141018"/>
+<path d="M70 62 L76 40 L84 58 L92 34 L100 56 L108 34 L116 58 L124 40 L130 62 Q100 54 70 62Z" fill="#2a2236"/>
+<circle cx="100" cy="50" r="3" fill="#5ad0c8" stroke="none"/>
+<ellipse cx="88" cy="92" rx="7" ry="4" fill="#2a2430"/><g stroke="none"><circle cx="88" cy="92.4" r="3.2" fill="#5ad0c8"/><circle cx="88" cy="92.6" r="1.4" fill="#120a06"/><circle cx="86.9" cy="91.0" r="0.9" fill="#fff"/></g><path d="M81 91 Q88 86.2 95 91" fill="none" stroke-width="2.4"/><ellipse cx="112" cy="92" rx="7" ry="4" fill="#2a2430"/><g stroke="none"><circle cx="112" cy="92.4" r="3.2" fill="#5ad0c8"/><circle cx="112" cy="92.6" r="1.4" fill="#120a06"/><circle cx="110.9" cy="91.0" r="0.9" fill="#fff"/></g><path d="M105 91 Q112 86.2 119 91" fill="none" stroke-width="2.4"/>
+<circle cx="88" cy="92" r="6" fill="#5ad0c8" opacity=".25" stroke="none"/><circle cx="112" cy="92" r="6" fill="#5ad0c8" opacity=".25" stroke="none"/>
+<path id="brow" d="M77 84 L97 86 M103 86 L123 84" fill="none" stroke-width="3.6"/>
+<path d="M100 95 Q99 101 96 104" fill="none" stroke-width="1.5"/>
+<path id="mouth" d="M92 112 L108 112" fill="none" stroke="#5a5466" stroke-width="2.4"/>
+<path d="M159 20 L159 200" fill="none" stroke="#2a2236" stroke-width="5"/><path d="M150 20 L150 40 Q159 48 168 40 L168 20" fill="none" stroke="#6a6478" stroke-width="3"/>
+<path d="M149 150 Q149 141 159 141 Q170 141 170 152 Q170 163 159 165 Q149 163 149 150Z" fill="#b9b4c4"/><path d="M150 149 L169 149 M150 155.5 L169 155.5" fill="none" stroke-width="1.3"/></g></svg>`,'포세이돈':`<svg viewBox="0 0 200 200" aria-label="포세이돈"><g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M34 60 q3 5 0 7 q-3 -2 0 -7z" fill="#8fd0f0" stroke-width="1"/><path d="M168 70 q3 5 0 7 q-3 -2 0 -7z" fill="#8fd0f0" stroke-width="1"/><path d="M26 120 q3 5 0 7 q-3 -2 0 -7z" fill="#8fd0f0" stroke-width="1"/><path d="M176 130 q3 5 0 7 q-3 -2 0 -7z" fill="#8fd0f0" stroke-width="1"/>
+<path d="M16 200 Q22 148 66 138 L134 138 Q178 148 184 200Z" fill="#e6b892"/>
+<path d="M60 200 Q60 160 72 146 L100 172 L128 146 Q140 160 140 200Z" fill="#1f6aa0"/>
+<path d="M40 200 Q46 160 66 144 Q72 150 70 160 Q60 176 58 200Z M160 200 Q154 160 134 144 Q128 150 130 160 Q140 176 142 200Z" fill="#2a8ab8"/>
+<path d="M89 112 L88 140 Q100 145 112 140 L111 112Z" fill="#e6b892"/><path d="M89 120 Q100 128 111 120 L111 129 Q100 134 89 129Z" fill="#c8966e" stroke="none"/>
+<path d="M71 88 Q71 60 100 58 Q129 60 129 88 Q129 110 114 120 Q100 128 86 120 Q71 110 71 88Z" fill="#e6b892"/>
+<path d="M115 64 Q129 76 129 92 Q128 110 114 120 Q122 104 121 88Z" fill="#c8966e" stroke="none"/>
+<path d="M70 98 Q66 118 74 132 Q70 146 84 152 Q88 162 100 160 Q112 162 116 152 Q130 146 126 132 Q134 118 130 98 Q124 114 112 114 Q100 108 88 114 Q76 114 70 98Z" fill="#eef4f6"/>
+<path d="M84 130 Q88 140 86 148 M100 128 L100 156 M116 130 Q112 140 114 148" fill="none" stroke="#b8c8d0" stroke-width="1.4"/>
+<path d="M68 88 Q62 60 82 52 Q92 44 100 52 Q108 44 118 52 Q138 60 132 88 Q128 72 118 70 Q112 62 100 66 Q88 62 82 70 Q72 72 68 88Z" fill="#eef4f6"/>
+<path d="M76 58 L80 42 L88 54 L94 38 L100 52 L106 38 L112 54 L120 42 L124 58 Q100 50 76 58Z" fill="#f08a6a"/>
+<ellipse cx="88" cy="93" rx="6.5" ry="3.6" fill="#fff"/><g stroke="none"><circle cx="88" cy="93.4" r="2.8" fill="#1f8ab0"/><circle cx="88" cy="93.6" r="1.3" fill="#120a06"/><circle cx="87.0" cy="92.2" r="0.8" fill="#fff"/></g><path d="M81.5 92 Q88 87.60000000000001 94.5 92" fill="none" stroke-width="2.4"/><ellipse cx="112" cy="93" rx="6.5" ry="3.6" fill="#fff"/><g stroke="none"><circle cx="112" cy="93.4" r="2.8" fill="#1f8ab0"/><circle cx="112" cy="93.6" r="1.3" fill="#120a06"/><circle cx="111.0" cy="92.2" r="0.8" fill="#fff"/></g><path d="M105.5 92 Q112 87.60000000000001 118.5 92" fill="none" stroke-width="2.4"/>
+<path id="brow" d="M78 84 L96 88 M104 88 L122 84" fill="none" stroke="#c8d4da" stroke-width="3.6"/>
+<path d="M100 96 Q98 104 95 107 Q100 109 104 107" fill="none" stroke-width="1.6"/>
+<path id="mouth" d="M95 116 Q100 113 105 116 Q100 118 95 116Z" fill="#b05a4a" stroke-width="2"/>
+<path d="M162 200 L162 30" fill="none" stroke="#d4a84a" stroke-width="4.5"/>
+<path d="M148 46 L148 26 M162 40 L162 14 M176 46 L176 26 M148 46 Q162 56 176 46" fill="none" stroke="#d4a84a" stroke-width="4"/>
+<path d="M144 28 L148 20 L152 28 M158 18 L162 8 L166 18 M172 28 L176 20 L180 28" fill="#d4a84a" stroke-width="1.5"/>
+<path d="M152 150 Q152 141 162 141 Q173 141 173 152 Q173 163 162 165 Q152 163 152 150Z" fill="#e6b892"/><path d="M153 149 L172 149 M153 155.5 L172 155.5" fill="none" stroke-width="1.3"/></g></svg>`,'제우스':`<svg viewBox="0 0 200 200" aria-label="제우스"><g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M14 200 Q20 144 64 134 L136 134 Q180 144 186 200Z" fill="#eec29c"/>
+<path d="M30 200 Q36 154 64 140 Q100 150 136 140 Q164 154 170 200Z" fill="#f4f2ee"/>
+<path d="M64 140 Q40 150 34 200 L70 200 Q62 168 76 148Z" fill="#5a3a8a"/>
+<circle cx="70" cy="146" r="6" fill="#f2c94c"/>
+<path d="M89 112 L88 138 Q100 143 112 138 L111 112Z" fill="#eec29c"/><path d="M89 120 Q100 128 111 120 L111 129 Q100 134 89 129Z" fill="#d29e74" stroke="none"/>
+<path d="M71 88 Q71 60 100 58 Q129 60 129 88 Q129 110 114 120 Q100 128 86 120 Q71 110 71 88Z" fill="#eec29c"/>
+<path d="M115 64 Q129 76 129 92 Q128 110 114 120 Q122 104 121 88Z" fill="#d29e74" stroke="none"/>
+<path d="M66 96 Q60 124 72 140 Q76 158 92 164 Q100 172 108 164 Q124 158 128 140 Q140 124 134 96 Q126 114 112 114 Q100 106 88 114 Q74 114 66 96Z" fill="#f6f6f2"/>
+<path d="M84 128 Q86 144 84 156 M100 124 L100 166 M116 128 Q114 144 116 156 M76 120 Q76 134 74 142 M124 120 Q124 134 126 142" fill="none" stroke="#c8c8c0" stroke-width="1.4"/>
+<path d="M64 94 Q56 60 82 48 Q100 40 118 48 Q144 60 136 94 Q130 74 118 70 Q108 64 100 70 Q92 64 82 70 Q70 74 64 94Z" fill="#f6f6f2"/>
+<path d="M66 64 Q100 46 134 64" fill="none" stroke="#d4a84a" stroke-width="4"/>
+<ellipse cx="72" cy="62" rx="5" ry="2.4" transform="rotate(-50 72 62)" fill="#e3b23c" stroke-width="1"/><ellipse cx="80" cy="56" rx="5" ry="2.4" transform="rotate(-35 80 56)" fill="#e3b23c" stroke-width="1"/><ellipse cx="90" cy="52" rx="5" ry="2.4" transform="rotate(-15 90 52)" fill="#e3b23c" stroke-width="1"/><ellipse cx="110" cy="52" rx="5" ry="2.4" transform="rotate(15 110 52)" fill="#e3b23c" stroke-width="1"/><ellipse cx="120" cy="56" rx="5" ry="2.4" transform="rotate(35 120 56)" fill="#e3b23c" stroke-width="1"/><ellipse cx="128" cy="62" rx="5" ry="2.4" transform="rotate(50 128 62)" fill="#e3b23c" stroke-width="1"/>
+<ellipse cx="88" cy="92" rx="7" ry="4.8" fill="#fff"/><g stroke="none"><circle cx="88" cy="92.4" r="3.6" fill="#4a7ad0"/><circle cx="88" cy="92.6" r="1.6" fill="#120a06"/><circle cx="86.7" cy="90.9" r="1.0" fill="#fff"/></g><path d="M81 91 Q88 85.4 95 91" fill="none" stroke-width="2.4"/><ellipse cx="112" cy="92" rx="7" ry="4.8" fill="#fff"/><g stroke="none"><circle cx="112" cy="92.4" r="3.6" fill="#4a7ad0"/><circle cx="112" cy="92.6" r="1.6" fill="#120a06"/><circle cx="110.7" cy="90.9" r="1.0" fill="#fff"/></g><path d="M105 91 Q112 85.4 119 91" fill="none" stroke-width="2.4"/>
+<path id="brow" d="M76 84 Q88 78 97 84 M103 84 Q112 78 124 84" fill="none" stroke="#e8e8e2" stroke-width="4.5"/>
+<path d="M100 95 Q98 104 95 107 Q100 109 105 107" fill="none" stroke-width="1.6"/>
+<path id="mouth" d="M90 116 Q100 119 110 116" fill="none" stroke-width="2.6"/>
+<path d="M168 20 L150 70 L164 70 L146 120 L178 62 L164 62 L180 20Z" fill="#ffe14a" stroke="#a87414"/>
+<circle cx="162" cy="70" r="30" fill="#fff3a0" opacity=".25" stroke="none"/>
+<path d="M148 150 Q148 141 158 141 Q169 141 169 152 Q169 163 158 165 Q148 163 148 150Z" fill="#eec29c"/><path d="M149 149 L168 149 M149 155.5 L168 155.5" fill="none" stroke-width="1.3"/></g></svg>`,'아프로디테':`<svg viewBox="0 0 200 200" aria-label="아프로디테">
+<defs><linearGradient id="aphHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d276"/><stop offset="1" stop-color="#e8b23e"/></linearGradient></defs>
+<g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M69 92 Q65 60 83 48 Q100 40 117 48 Q135 60 131 92 Q134 112 134 150 L66 150 Q66 112 69 92Z" fill="url(#aphHair)"/>
+
+<path d="M40 200 Q42 157 70 143 Q84 137 92 136 L108 136 Q116 137 130 143 Q158 157 160 200Z" fill="#f8d6bd"/>
+<path d="M56 200 Q55 166 73 148 L100 165 L127 148 Q145 166 144 200Z" fill="#f7bfcf"/>
+<path d="M75 150.5 L100 166 L125 150.5" fill="none" stroke="#f2c94c" stroke-width="2.2"/>
+<path d="M73 149 Q86 160 92 166 Q112 182 138 200 L116 200 Q92 184 76 156Z" fill="#fff5f8"/>
+<path d="M84 176 Q87 190 85 200 M128 172 Q132 186 133 200" fill="none" stroke="#e693ab" stroke-width="1.4"/>
+<circle cx="73" cy="149" r="4.2" fill="#f2c94c"/><circle cx="72" cy="148" r="1.4" fill="#fff6cf" stroke="none"/>
+<path d="M92.5 112 L92 137 Q100 140 108 137 L107.5 112Z" fill="#f8d6bd"/>
+<path d="M92.5 118 Q100 125 107.5 118 L107.5 125 Q100 129 92.5 125Z" fill="#ebbd9f" stroke="none"/>
+<circle cx="87.0" cy="131.4" r="2" fill="#fffaf2" stroke="#b9a98f" stroke-width=".7"/><circle cx="91.3" cy="132.6" r="2" fill="#fffaf2" stroke="#b9a98f" stroke-width=".7"/><circle cx="95.7" cy="133.8" r="2" fill="#fffaf2" stroke="#b9a98f" stroke-width=".7"/><circle cx="100.0" cy="135.0" r="2" fill="#fffaf2" stroke="#b9a98f" stroke-width=".7"/><circle cx="104.3" cy="133.8" r="2" fill="#fffaf2" stroke="#b9a98f" stroke-width=".7"/><circle cx="108.7" cy="132.6" r="2" fill="#fffaf2" stroke="#b9a98f" stroke-width=".7"/><circle cx="113.0" cy="131.4" r="2" fill="#fffaf2" stroke="#b9a98f" stroke-width=".7"/>
+<path d="M75 88 Q75 60 100 58 Q125 60 125 88 Q124 107 111 118 Q100 125 89 118 Q76 107 75 88Z" fill="#fbe1cc"/>
+<path d="M114 65 Q125 75 125 90 Q124 106 111 118 Q119 103 118 88Z" fill="#f3cbb2" stroke="none"/>
+<ellipse cx="86" cy="104" rx="5.5" ry="2.6" fill="#f58ba2" opacity=".4" stroke="none"/><ellipse cx="114" cy="104" rx="5.5" ry="2.6" fill="#f58ba2" opacity=".4" stroke="none"/>
+<ellipse cx="88" cy="87" rx="8" ry="3.5" fill="#f4a3c0" opacity=".35" stroke="none"/><ellipse cx="112" cy="87" rx="8" ry="3.5" fill="#f4a3c0" opacity=".35" stroke="none"/>
+<ellipse cx="88" cy="92.5" rx="7.6" ry="6" fill="#fff"/><g stroke="none"><circle cx="88.4" cy="93" r="4.7" fill="#6a4bc0"/><path d="M84.2 94.5 A4.7 4.7 0 0 0 92.60000000000001 94.5 Q88.4 96.5 84.2 94.5Z" fill="#a58be6"/><circle cx="88.4" cy="93.3" r="2" fill="#1a0f24"/><circle cx="86.6" cy="91.2" r="1.5" fill="#fff"/><circle cx="90" cy="95" r=".8" fill="#fff"/></g><path d="M80 91 Q88 84.5 96 90" fill="none" stroke-width="3"/><path d="M80 91 L76.4 88.2 M81.8 89 L79 85.6 M84 87.6 L82.6 84.4" fill="none" stroke-width="1.6"/><path d="M81 96.5 Q88 99.5 94.5 96.8" fill="none" stroke="#8a6a7a" stroke-width="1"/>
+<g id="eyeR"><ellipse cx="112" cy="92.5" rx="7.6" ry="6" fill="#fff"/><g stroke="none"><circle cx="111.6" cy="93" r="4.7" fill="#6a4bc0"/><path d="M107.39999999999999 94.5 A4.7 4.7 0 0 0 115.8 94.5 Q111.6 96.5 107.39999999999999 94.5Z" fill="#a58be6"/><circle cx="111.6" cy="93.3" r="2" fill="#1a0f24"/><circle cx="113.4" cy="91.2" r="1.5" fill="#fff"/><circle cx="110" cy="95" r=".8" fill="#fff"/></g><path d="M120 91 Q112 84.5 104 90" fill="none" stroke-width="3"/><path d="M120 91 L123.6 88.2 M118.2 89 L121 85.6 M116 87.6 L117.4 84.4" fill="none" stroke-width="1.6"/><path d="M119 96.5 Q112 99.5 105.5 96.8" fill="none" stroke="#8a6a7a" stroke-width="1"/></g>
+<path id="wink" style="display:none" d="M104.5 93 Q112 98.5 119.5 92 M119.5 92 L122.6 89.6 M118 94.4 L121 93.4" fill="none" stroke-width="2.6"/>
+<g id="lids" style="display:none"><path d="M80 92.5 Q88 84 96 92.5Z M104 92.5 Q112 84 120 92.5Z" fill="#f4cfb6" stroke="none"/><path d="M80 92.5 Q88 91.2 96 92.5 M104 92.5 Q112 91.2 120 92.5" fill="none" stroke-width="2.6"/></g>
+<path id="brow" d="M81 81 Q88 78.5 95 80.5 M105 80.5 Q112 78.5 119 81" fill="none" stroke="#b9832e" stroke-width="2"/>
+<path d="M100.5 98 Q100 102.5 98.4 104" fill="none" stroke="#c99a80" stroke-width="1.3"/>
+<path id="mouth" d="M94 113 Q100 117.5 106 113" fill="none" stroke="#e0577e" stroke-width="2.8"/>
+<path d="M75 88 Q73 60 100 57 Q127 60 125 88 Q121 71 108 66 Q100 73 85 73 Q78 77 75 88Z" fill="url(#aphHair)"/>
+<path d="M76 84 Q66 100 71 116 Q63 128 68 142 Q62 152 70 162 Q76 154 76 146 Q82 136 78 124 Q84 112 80 96Z M124 84 Q134 100 129 116 Q137 128 132 142 Q138 152 130 162 Q124 154 124 146 Q118 136 122 124 Q116 112 120 96Z" fill="url(#aphHair)"/>
+<path d="M71 118 Q70 130 72 140 M129 118 Q130 130 128 140" fill="none" stroke="#c98d22" stroke-width="1.2"/>
+<path d="M84 66 Q95 60 110 61 M116 68 Q121 74 122 82" fill="none" stroke="#fff3c9" stroke-width="1.8" opacity=".9"/>
+<circle cx="73" cy="106" r="2.2" fill="#fffaf2" stroke-width="1.2"/><circle cx="127" cy="106" r="2.2" fill="#fffaf2" stroke-width="1.2"/>
+<g stroke-width="1"><ellipse cx="85" cy="55" rx="4" ry="2" transform="rotate(-30 85 55)" fill="#6aae58"/><ellipse cx="95" cy="50" rx="4" ry="2" transform="rotate(-10 95 50)" fill="#6aae58"/><ellipse cx="105" cy="50" rx="4" ry="2" transform="rotate(10 105 50)" fill="#6aae58"/><ellipse cx="115" cy="55" rx="4" ry="2" transform="rotate(30 115 55)" fill="#6aae58"/><circle cx="80" cy="58" r="4.8" fill="#e8456b"/><path d="M78 58 Q80 55.6 82 58 Q80 60 79.2 58.4" fill="none" stroke="#7a1430" stroke-width="1"/><circle cx="90" cy="52" r="4.8" fill="#f07a96"/><path d="M88 52 Q90 49.6 92 52 Q90 54 89.2 52.4" fill="none" stroke="#7a1430" stroke-width="1"/><circle cx="100" cy="50" r="4.8" fill="#e8456b"/><path d="M98 50 Q100 47.6 102 50 Q100 52 99.2 50.4" fill="none" stroke="#7a1430" stroke-width="1"/><circle cx="110" cy="52" r="4.8" fill="#f07a96"/><path d="M108 52 Q110 49.6 112 52 Q110 54 109.2 52.4" fill="none" stroke="#7a1430" stroke-width="1"/><circle cx="120" cy="58" r="4.8" fill="#e8456b"/><path d="M118 58 Q120 55.6 122 58 Q120 60 119.2 58.4" fill="none" stroke="#7a1430" stroke-width="1"/></g>
+<circle cx="152" cy="150" r="9" fill="#f2c94c"/><path d="M147.5 145.5 Q150 143 152.5 143.5" fill="none" stroke="#fff6cf" stroke-width="2"/>
+<path d="M152 141 Q153 137 155 135" fill="none" stroke="#6b4423" stroke-width="1.8"/><path d="M154 137 Q160 133 162.5 137 Q158 140.5 154 137Z" fill="#6aae58" stroke-width="1.1"/>
+<path d="M144 163 Q144 156 152 156 Q161 156 161 165 Q161 174 152 176 Q144 174 144 163Z" fill="#fbe1cc"/>
+<path d="M145 162 L160 162 M145 168 L160 168" fill="none" stroke-width="1.1"/>
+</g>
+</svg>`,'아레스':`<svg viewBox="0 0 200 200" aria-label="아레스">
 <g stroke="#2a1a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
 <path d="M150 40 L160 6 L170 40 Q160 50 150 40Z" fill="#e0a64a"/>
 <path d="M160 8 L160 44" fill="none" stroke="#9a6424" stroke-width="1.5"/>
@@ -673,7 +1095,7 @@ const ART={'아레스':`<svg viewBox="0 0 200 200" aria-label="아레스">
 </g>
 </svg>`};
 function drawEnemy(E){$('av').innerHTML=ART[E.name];lastMood='';$('lvl').textContent=`${E.lv}단계 · ${E.name}`;$('oTitle').textContent=E.title}
-function cardHTML(c,back,eye){const red=c.s===1||c.s===2;if(back)return eye?`<div class="cd bk eye" title="천리안: ${red?'빨간색':'검은색'} 카드"><span class="${red?'er':'ek'}"></span></div>`:'<div class="cd bk"></div>';return`<div class="cd${red?' r':''}${c.sw?' sw':''}"><b>${rn(c.r)}</b><i>${SUITS[c.s]}</i></div>`}
+function cardHTML(c,back,eye){if(c.wild&&!back)return'<div class="cd wild sw"><b>★</b><i>JOKER</i></div>';if(c.hid&&back==='dead')return'<div class="cd bk dead"><span>☠</span></div>';const red=c.s===1||c.s===2;if(back)return eye?`<div class="cd bk eye" title="천리안: ${red?'빨간색':'검은색'} 카드"><span class="${red?'er':'ek'}"></span></div>`:'<div class="cd bk"></div>';return`<div class="cd${red?' r':''}${c.sw?' sw':''}"><b>${rn(c.r)}</b><i>${SUITS[c.s]}</i></div>`}
 const CHIPC=['#c8371e','#1f4fa8','#e9b949','#1b1b1b','#2c8a5b'];
 /* 입체 카지노 칩: 금액을 액면가별로 나눠 여러 줄로 쌓는다 */
 const DENOM=[[500,'#6b3aa8','#3e1d6b'],[100,'#2a2a2e','#0f0f12'],[25,'#1f8a4c','#0f5330'],[10,'#2463c4','#123a7a'],[5,'#cc3a22','#7e1f0f']];
@@ -688,8 +1110,8 @@ function chipsHTML(n){if(!n)return'';let r=n;const st=[];
   const ss=st.slice(0,4),h=5,mk=Math.max(...ss.map(x=>x.k)),W=ss.length*30+10,H=mk*h+26;let g='';
   ss.forEach((x,i)=>{const cx=i*30+21,base=H-12;g+=`<ellipse cx="${cx+1}" cy="${base+h+1}" rx="18" ry="7.5" fill="rgba(0,0,0,.4)"/>`;for(let j=0;j<x.k;j++)g+=chip(cx,base-j*h,x.c,x.dk)});
   return`<div class="chips up"><svg width="${W*.9}" height="${H*.9}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg><em>${fmt(n)}</em></div>`}
-function setMood(m){if(m===lastMood)return;lastMood=m;const Mo=ENEMIES[level].moods;
-  if(Mo){const v=Mo[m]||Mo.normal;$('mouth').setAttribute('d',v[0]);$('brow').setAttribute('d',v[1]);const f=$('fire'),r=$('roar');if(f)f.style.display=m==='rage'?'':'none';if(r)r.style.display=m==='rage'?'':'none';$('mouth').style.display=m==='rage'?'none':''}
+function setMood(m){if(m===lastMood)return;lastMood=m;const Mo=ENEMIES[level].moods,Tg=ENEMIES[level].toggles;
+  if(Mo){const v=Mo[m]||Mo.normal;$('mouth').setAttribute('d',v[0]);$('brow').setAttribute('d',v[1]);const f=$('fire'),r=$('roar');if(f)f.style.display=m==='rage'?'':'none';if(r)r.style.display=m==='rage'?'':'none';$('mouth').style.display=m==='rage'?'none':'';if(Tg)Tg.forEach(id=>{const el=$(id);if(el)el.style.display=(v[2]||[]).includes(id)?'':'none'})}
   else{$('mouth').setAttribute('d',MOUTH[m]||MOUTH.normal);$('brow').setAttribute('d',BROW[m]||BROW.normal)}const e=$('eyes');if(e)e.setAttribute('transform',m==='think'?'translate(2.4 -.6)':m==='sad'?'translate(0 1)':'')}
 function setH(id,h){const e=$(id);if(e._h!==h){e.innerHTML=h;e._h=h}}
 function render(){
@@ -698,25 +1120,31 @@ function render(){
   const aiTurn=toAct===1&&!waitingNext&&stage<4&&canAct(ai), meTurn=toAct===0&&!waitingNext&&stage<4&&canAct(me);
   $('opp').classList.toggle('turn',aiTurn);
   $('oName').textContent=ai.name;$('oChips').textContent=fmt(ai.chips);
-  const E=ENEMIES[level];const ob=aiTurn?'음…':waitingNext&&ai.win&&!me.win?(result&&result.hand?`${result.hand}! ${E.lines.win}`:(E.lines.foldWin||E.lines.win)):waitingNext&&me.win&&!ai.win?E.lines.lose:(ai.last&&ai.last!=='SB'&&ai.last!=='BB'?ai.last:'');
+  const E=ENEMIES[level];const ob=aiTurn?'음…':waitingNext&&result&&result.say?result.say:waitingNext&&ai.win&&!me.win?(result&&result.hand?`${result.hand}! ${E.lines.win}`:(E.lines.foldWin||E.lines.win)):waitingNext&&me.win&&!ai.win?E.lines.lose:(ai.last&&ai.last!=='SB'&&ai.last!=='BB'?ai.last:'');
   $('oBub').textContent=ob;$('oBub').classList.toggle('on',!!ob&&!dlg);
-  setMood(ai.berserkNow||ai.berserkNext?'rage':dlg?(ENEMIES[level].dlgMood||'happy'):ai.win&&!me.win?'happy':me.win&&!ai.win?'sad':aiTurn?'think':'normal');
+  {const st=ENEMIES[level].style||{},mm=x=>st.moody&&(x==='normal'||x==='think')?(ai.shown==='jealous'?'jealous':x):x;
+  setMood(mm(ai.berserkNow||ai.berserkNext?'rage':dlg?(ENEMIES[level].dlgMood||'happy'):ai.win&&!me.win?'happy':me.win&&!ai.win?'sad':aiTurn?'think':'normal'));}
   setH('oCards',ai.hand.map(c=>cardHTML(c,!ai.show,passive==='eye')).join(''));
   $('oCards').classList.toggle('fold',ai.folded&&!ai.out);
   setH('oBet',chipsHTML(ai.bet));setH('mBet',chipsHTML(me.bet));
-  setH('board',[0,1,2,3,4].map(k=>board[k]?cardHTML(board[k]):'<div class="cd ph"></div>').join(''));
+  setH('board',[0,1,2,3,4].map(k=>board[k]?(board[k].hid&&board[k].hidBy==='ai'&&stage<4?cardHTML(board[k],'dead'):cardHTML(board[k]).replace('class="cd',board[k].hid?'class="cd mine-dead':'class="cd')):'<div class="cd ph"></div>').join(''));
   $('pot').textContent=fmt(potTotal());$('stage').textContent=STAGES[stage]||'';
-  const d=$('dBtn');d.style.left='64%';d.style.top=dealer===1?'12%':'62%';
+  const d=$('dBtn');d.style.left=dealer===1?'64%':'70%';d.style.top=dealer===1?'12%':'62%';
   const rb=$('res');if(waitingNext&&result){const who=result.split?'무승부':(result.names[0]==='나'?'나의 승리':`${result.names[0]} 승리`);
     rb.innerHTML=`<b>${who}</b>${result.hand?`<span>${result.hand}</span>`:'<span>상대 폴드</span>'}`;rb.className='res on'+(result.names[0]==='나'&&!result.split?' mine':'')}else rb.className='res';
   setH('me',(me.hand||[]).map(c=>cardHTML(c)).join(''));
   $('me').classList.toggle('fold',me.folded&&!me.out);$('me').classList.toggle('turn',meTurn);
   $('mChips').textContent=fmt(me.chips);
-  setH('mMana',manaHTML(me.mana));setH('oMana',manaHTML(ai.mana));
-  {const ro=rageOn();$('oRage').style.display=ro?'':'none';if(ro){const v=ai.berserkNow||ai.berserkNext?100:(ai.rage||0);$('oRageI').style.width=v+'%';$('oRage').classList.toggle('max',v>=100)}}
-  const ek=ENEMIES[level].skill;$('oSkill').textContent=ek?(stolen.has(ek)?`✦ ${SKILLS[ek].name} (빼앗김)`:`✦ ${SKILLS[ek].name} (마나 ${SKILLS[ek].cost})`):'';if(ek)$('oSkill').dataset.tip=(stolen.has(ek)?'이미 빼앗은 스킬이에요.\n':`${ENEMIES[level].name}의 스킬\n`)+skillTip(ek,ENEMIES[level].name+'의');$('oSkill').classList.toggle('gone',!!ek&&stolen.has(ek));
-  setH('mSkill',(anxious()?`<div class="axb" data-tip="${escA(AX_TIP)}">● 초조함</div>`:'')+(passive?`<div class="pas" data-tip="${escA(passiveTip(passive))}">◈ ${PASSIVES.find(x=>x.id===passive).name} <span>(패시브)</span></div>`:'')+(mySkills.length?mySkills.map(k=>`<div data-tip="${escA(skillTip(k))}">✦ ${SKILLS[k].name} <span>(${SKILLS[k].cost})</span></div>`).join(''):'스킬 없음'));
-  $('myHand').textContent=me.hand&&me.hand.length?(board.length?handName(best(me.hand.concat(board))):(me.hand[0].r===me.hand[1].r?`${rn(me.hand[0].r)} 포켓 페어`:`${rn(Math.max(me.hand[0].r,me.hand[1].r))} 하이`)):'-';
+  setH('mMana',manaHTML(me.mana,me.manaMax));setH('oMana',manaHTML(ai.mana,ai.manaMax));$('oMana').classList.toggle('ten',(ai.manaMax||5)>5);
+  {const st=ENEMIES[level].style||{},ro=rageOn(),it=!!st.interest;$('oRage').style.display=ro||it?'':'none';
+   if(ro||it){const v=ro?(ai.berserkNow||ai.berserkNext?100:(ai.rage||0)):(ai.serious?100:(ai.interest||0));$('oRageI').style.width=v+'%';$('oRage').classList.toggle('max',v>=100);$('oRage').classList.toggle('int',it);
+     $('oRageL').textContent=ro?'분노':'흥미';$('oRage').dataset.tip=ro?RAGE_TIP:'흥미 게이지\n내가 레이즈하면 +15, 올인하면 +35.\n100이 되면 디오니소스가 진지해져서 날카롭게 플레이해요.'}}
+  {const ks=eSkills(ENEMIES[level]);const el=$('oSkill');el.textContent=ks.map(k=>stolen.has(k)?`✦ ${SKILLS[k].name} (빼앗김)`:`✦ ${SKILLS[k].name} (마나 ${SKILLS[k].cost})`).join(' · ');
+   el.dataset.tip=ks.map(k=>(stolen.has(k)?'이미 빼앗은 스킬이에요.\n':'')+skillTip(k,ENEMIES[level].name+'의')).join('\n\n');el.classList.toggle('gone',ks.length>0&&ks.every(k=>stolen.has(k)));
+   $('oWx').textContent=weather?`날씨: ${weather.name}`:'';$('oWx').style.display=weather?'':'none'}
+  setH('mSkill',`<div class="skrow">${anxious()?`<span class="skb ax" data-tip="${escA(AX_TIP)}">초</span>`:''}${passive?`<span class="skb ps" data-tip="${escA(passiveTip(passive))}">${PASSIVES.find(x=>x.id===passive).name[0]}</span>`:''}${equipped.map(k=>`<span class="skb" data-tip="${escA(skillTip(k))}">${SKILLS[k].ic}</span>`).join('')}${mySkills.length>equipped.length?`<span class="own" data-tip="${escA('보유 스킬: '+mySkills.map(k=>SKILLS[k].name).join(', ')+'\n단계 시작 때 '+SLOTS+'개를 골라 장착해요.')}">보유 ${mySkills.length}</span>`:''}</div>`);
+  {const vb=board.filter(c=>!(c.hid&&c.hidBy==='ai'&&stage<4));$('myHand').textContent=me.drunk?'??? (취함)':me.hand&&me.hand.length?(vb.length?handName(best(me.hand.concat(vb))):(me.hand[0].wild||me.hand[1].wild?'★ 만능 카드':me.hand[0].r===me.hand[1].r?`${rn(me.hand[0].r)} 포켓 페어`:`${rn(Math.max(me.hand[0].r,me.hand[1].r))} 하이`)):'-'}
+  $('me').classList.toggle('exposed',!!me.exposed);
   const mb=me.last&&me.last!=='SB'&&me.last!=='BB'?me.last:'';$('mBub').textContent=mb;$('mBub').classList.toggle('on',!!mb);
 }
 /* ===== 대사(말풍선) ===== */
@@ -729,7 +1157,7 @@ function advance(){if(!dlg)return;
   dlg.i++;if(dlg.i>=dlg.lines.length){const d=dlg.done;dlg=null;$('talk').classList.remove('on');render();d()}else showLine()}
 $('talk').onclick=advance;
 function pickCard(k){const p=P[0],S=SKILLS[k];
-  if(S.target==='board'){$('ctrl').innerHTML=`<div class="wait">「${S.name}」 ${S.desc}. 부술 바닥 카드를 고르세요.</div><div class="row">${board.map((c,i)=>`<button class="btn b-skill" data-i="${i}">${cardText(c)}</button>`).join('')}<button class="btn" id="skX">취소</button></div>`;
+  if(S.target==='board'){$('ctrl').innerHTML=`<div class="wait">「${S.name}」 ${S.desc}. 부술 바닥 카드를 고르세요.</div><div class="row">${board.map((c,i)=>(k==='dead'&&c.hid)||(c.hid&&c.hidBy==='ai')?'':`<button class="btn b-skill" data-i="${i}">${cardText(c)}</button>`).join('')}<button class="btn" id="skX">취소</button></div>`;
     document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{useSkill(p,k,+b.dataset.i);showControls()});$('skX').onclick=showControls;return}
   $('ctrl').innerHTML=`<div class="wait">「${S.name}」 ${S.desc}. 바꿀 카드를 고르세요.</div><div class="row">${p.hand.map((c,i)=>`<button class="btn b-skill" data-i="${i}">${i===0?'왼쪽':'오른쪽'} ${cardText(c)} 바꾸기</button>`).join('')}<button class="btn" id="skX">취소</button></div>`;
   document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{useSkill(p,k,+b.dataset.i);showControls()});
@@ -741,7 +1169,7 @@ function passiveTip(id){const x=PASSIVES.find(v=>v.id===id);return `◈ ${x.name
 const MANA_TIP='마나 (최대 5)\n판을 이기면 1개씩 차요. 스킬을 쓰면 비용만큼 줄어요.';
 const RAGE_TIP='분노 게이지\n아레스가 지면 +30, 폴드하면 +20, 내가 레이즈하면 +8.\n100이 되면 다음 판 광폭화: 무조건 올인!';
 const AX_TIP='초조함 (플루토스의 금고 부작용)\n칩이 500 이하라 체크와 콜을 할 수 없어요. 베팅하거나 다이만 가능해요.';
-function manaHTML(n){let s='';for(let i=0;i<MANA_MAX;i++)s+=`<i class="${i<(n||0)?'on':''}"></i>`;return s}
+function manaHTML(n,mx){mx=mx||MANA_MAX;let s='';for(let i=0;i<mx;i++)s+=`<i class="${i<(n||0)?'on':''}"></i>`;return s}
 {let cur=null;const tip=$('tip');
   const show=el=>{cur=el;tip.textContent=el.dataset.tip;tip.classList.add('on');const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
     let x=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2)),y=r.top-h-8;if(y<8)y=r.bottom+8;tip.style.left=x+'px';tip.style.top=y+'px'};
@@ -764,8 +1192,8 @@ const RANKS=[ // [이름, 설명, 예시 카드(문자열), 강조할 장수]
  ['하이카드','아무 족보도 없을 때, 가장 높은 카드로 승부','Ah Qc 9d 6s 3h',1],
 ];
 function parseC(t){const su={s:0,h:1,d:2,c:3}[t.slice(-1)],r={A:14,K:13,Q:12,J:11}[t.slice(0,-1)]||+t.slice(0,-1);return{r,s:su}}
-function myCat(){const me=P[0];if(!me||!me.hand||me.hand.length<2||me.out)return-1;
-  if(board.length>=3){const sc=best(me.hand.concat(board));return sc[0]===8&&sc[1]===14?9:sc[0]}return me.hand[0].r===me.hand[1].r?1:0}
+function myCat(){const me=P[0];if(!me||!me.hand||me.hand.length<2||me.out||me.drunk)return-1;
+  if(board.length>=3){const sc=best(me.hand.concat(board.filter(c=>!(c.hid&&c.hidBy==='ai'))));return sc[0]===8&&sc[1]===14?9:sc[0]}return me.hand[0].r===me.hand[1].r?1:0}
 function openRanks(){const cat=myCat(),idx=cat<0?-1:(cat===9?0:9-cat-(cat>=8?0:0));
   const now=cat<0?-1:(cat===9?0:cat===8?1:9-cat);
   $('rkList').innerHTML=RANKS.map(([n,d,cs,k],i)=>`<li class="${i===now?'now':''}"><div><div class="nm">${n}${i===now?'<small>지금 내 족보</small>':''}</div><div class="ds">${d}</div></div><div class="cs">${cs.split(' ').map((t,j)=>cardHTML(parseC(t)).replace('class="cd','class="cd'+(j>=k?' kk':''))).join('')}</div></li>`).join('');
@@ -776,16 +1204,18 @@ function showWait(t){if(!waitingNext)$('ctrl').innerHTML=`<div class="wait">${t}
 function showControls(){
   const p=P[0],need=curBet-p.bet,maxTo=p.bet+p.chips,minTo=Math.min(maxTo,curBet+minRaise),canR=maxTo>curBet;
   const callLbl=need===0?'체크':(need>=p.chips?`올인 콜 ${fmt(p.chips)}`:`콜 ${fmt(need)}`);
-  const ax=anxious(),axAll=ax&&!canR&&need>0; // 초조함: 콜/체크 불가. 레이즈할 칩이 없으면 올인만 허용
-  $('ctrl').innerHTML=(ax?`<div class="axn">초조함 · 칩이 500 이하라 체크와 콜을 할 수 없어요. 베팅하거나 다이하세요.</div>`:'')+`<div class="row"><button class="btn b-fold" id="bF">${ax?'다이':'폴드'}</button>${ax?(axAll?`<button class="btn b-raise" id="bC">올인 ${fmt(p.chips)}</button>`:''):`<button class="btn b-call" id="bC">${callLbl}</button>`}${canR?`<button class="btn b-raise" id="bR"></button>`:''}</div>`+
-   (canR?`<div class="rz"><input type="range" id="rz" min="${minTo}" max="${maxTo}" step="10" value="${minTo}" aria-label="레이즈 금액"><button class="btn q" data-f=".5">½팟</button><button class="btn q" data-f="1">팟</button><button class="btn q" data-f="all">올인</button></div>`:'');
+  const chm=!!p.charmed;
+  const ax=anxious()&&!chm,axAll=ax&&!canR&&need>0; // 초조함: 콜/체크 불가. 레이즈할 칩이 없으면 올인만 허용
+  if(chm){$('ctrl').innerHTML=`<div class="axn chn">매혹됨 · 「홀린 발걸음」에 걸려 이번 판은 레이즈와 폴드를 할 수 없어요.</div><div class="row"><button class="btn b-call" id="bC">${callLbl}</button></div>`}
+  else $('ctrl').innerHTML=(ax?`<div class="axn">초조함 · 칩이 500 이하라 체크와 콜을 할 수 없어요. 베팅하거나 다이하세요.</div>`:'')+`<div class="row"><button class="btn b-fold" id="bF">${ax?'다이':'폴드'}</button>${ax?(axAll?`<button class="btn b-raise" id="bC">올인 ${fmt(p.chips)}</button>`:''):`<button class="btn b-call" id="bC">${callLbl}</button>`}${canR?`<button class="btn b-raise" id="bR"></button>`:''}</div>`+
+   (canR&&!chm?`<div class="rz"><input type="range" id="rz" min="${minTo}" max="${maxTo}" step="10" value="${minTo}" aria-label="레이즈 금액"><button class="btn q" data-f=".5">½팟</button><button class="btn q" data-f="1">팟</button><button class="btn q" data-f="all">올인</button></div>`:'');
   const sk=skillOf(p);
   if(sk.length){const row=document.createElement('div');row.className='row';
-    row.innerHTML=sk.map(k=>SKILLS[k].when?`<button class="btn b-skill" disabled title="리버 카드가 공개되는 순간 사용 여부를 물어봐요">✦ ${SKILLS[k].name} · 마나 ${SKILLS[k].cost} (리버 공개 순간)</button>`:`<span class="tipw" data-tip="${escA(skillTip(k))}"><button class="btn b-skill" data-k="${k}" ${canSkill(p,k)?'':'disabled'}>✦ ${SKILLS[k].name} · 마나 ${SKILLS[k].cost}${p.skillUsed?' (이번 판 사용함)':''}</button></span>`).join('');
-    $('ctrl').appendChild(row);row.querySelectorAll('.b-skill').forEach(b=>b.onclick=()=>pickCard(b.dataset.k))}
-  $('bF').onclick=()=>doAction(p,'fold');
+    row.innerHTML=sk.map(k=>SKILLS[k].when?`<button class="btn b-skill" disabled title="리버 카드가 공개되는 순간 사용 여부를 물어봐요">✦ ${SKILLS[k].name} · 마나 ${SKILLS[k].cost} (리버 공개 순간)</button>`:`<span class="tipw" data-tip="${escA(skillTip(k))}"><button class="btn b-skill" data-k="${k}" ${canSkill(p,k)?'':'disabled'}>✦ ${SKILLS[k].name} · 마나 ${SKILLS[k].cost}${p.frozen?' (얼어붙음)':p.skillUsed?' (이번 판 사용함)':''}</button></span>`).join('');
+    $('ctrl').appendChild(row);row.querySelectorAll('.b-skill').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(SKILLS[k].instant){useSkill(p,k);showControls()}else pickCard(k)})}
+  if($('bF'))$('bF').onclick=()=>doAction(p,'fold');
   if($('bC'))$('bC').onclick=()=>doAction(p,axAll?'call':need===0?'check':'call');
-  if(canR){const rz=$('rz'),bR=$('bR');
+  if(canR&&!chm){const rz=$('rz'),bR=$('bR');
     const lbl=()=>{const v=+rz.value;bR.textContent=v>=maxTo?`올인 ${fmt(v)}`:`${curBet===0?'벳':'레이즈'} ${fmt(v)}`};
     rz.oninput=lbl;lbl();
     bR.onclick=()=>doAction(p,'raise',+rz.value);
@@ -799,7 +1229,11 @@ document.addEventListener('keydown',e=>{if($('rk').classList.contains('on')){if(
   if(k==='f')$('bF').click();else if(k==='c')$('bC')?.click();else if(k==='r')$('bR')?.click();
   else if(k==='a'&&$('rz')){$('rz').value=$('rz').max;$('rz').oninput();$('bR').click()}});
 $('newGame').onclick=initGame;$('ovB').onclick=initGame;
-initGame();
+/* ===== 시작 화면 ===== */
+function startFromTitle(){const t=$('title');if(!t.classList.contains('on'))return;t.classList.remove('on');initGame()}
+$('ttlGo').onclick=startFromTitle;
+document.addEventListener('keydown',e=>{if($('title').classList.contains('on')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();startFromTitle()}},true);
+$('ttlGo').focus({preventScroll:true});
 }
 </script>
 </body>
