@@ -55,7 +55,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cd.bk.dead{background:radial-gradient(#2a1a3a,#0a0610);border:2px solid #5ad0c8;display:flex;align-items:center;justify-content:center}.cd.bk.dead span{color:#5ad0c8;font-size:calc(var(--w)*.45)}
 .cd.mine-dead{outline:2px dashed #5ad0c8;outline-offset:2px;filter:brightness(.8)}
 .me.exposed .cd{box-shadow:0 0 0 3px #ffd34a,0 0 24px rgba(255,211,74,.9)!important}
-.scene.drunk .s-bd .cd,.scene.drunk .me .cd{filter:blur(2.6px) saturate(.6);animation:sway 2.4s ease-in-out infinite}
+.scene.drunk .s-bd .cd,.scene.drunk .me .cd{filter:blur(14px) saturate(.2) brightness(.85) contrast(.6);animation:sway 2.4s ease-in-out infinite}
+.scene.drunk .s-bd .cd b,.scene.drunk .s-bd .cd i,.scene.drunk .me .cd b,.scene.drunk .me .cd i{opacity:0}
 .scene.drunk .me{animation:sway 3s ease-in-out infinite}
 @keyframes sway{0%,100%{translate:0 0;rotate:0deg}25%{translate:-4px 2px;rotate:-1.5deg}75%{translate:4px -2px;rotate:1.5deg}}
 .dim.blue{background:radial-gradient(ellipse 260px 260px at 50% 28%,rgba(180,230,255,.15),rgba(10,40,80,.75) 100%)}
@@ -556,7 +557,7 @@ function pickLoadout(done){
 function canSkill(p,k){const S=SKILLS[k];return p.mana>=S.cost&&!p.skillUsed&&!p.frozen&&inHand(p)&&stage<4&&((S.target!=='board'&&!S.needBoard)||board.length>=3)&&(k!=='dead'||board.some(c=>!c.hid))&&(!['drunk','frost','truth','bolt'].includes(k)||P.some(q=>q!==p&&inHand(q)))&&(k!=='charm'||P.some(q=>q!==p&&inHand(q)&&!q.charmed&&!q.allIn))}
 function useSkill(p,k,idx){const S=SKILLS[k];if(!canSkill(p,k))return false;
   if(!S.use(p,idx))return false;p.mana-=S.cost;p.skillUsed=true;if(k==='deal')p.dealt=true;
-  log(S.instant&&S.note?`${p.human?'나':p.name}: ${S.name}! ${S.note}`:k==='dead'?`${p.human?'나':p.name}: ${S.name}! 바닥 카드 한 장이 저승으로 뒤집혔다`:k==='forge'&&p.human?`나: 단조! ${idx===0?'왼쪽':'오른쪽'} 카드가 ${cardText(p.hand[idx])}(으)로 벼려졌다`:k==='morph'&&p.human?`나: 변신! ${idx===0?'왼쪽':'오른쪽'} 카드가 만능 카드가 되었다`:k==='charm'?`${p.name}: ${S.name}! ${p.human?ENEMIES[level].name+'이(가)':'나는'} 매혹되었다 (이번 판 레이즈·폴드 불가)`:k==='spear'?`${p.name}: ${S.name}! ${idx+1}번째 바닥 카드가 부서지고 ${cardText(board[idx])}(이)가 떨어졌다`:k==='swap'?`${p.name==='나'?'나':p.name}: ${S.name}! 바닥 카드 → ${board.map(cardText).join(' ')}`:p.human?`나: ${S.name}! ${idx===0?'왼쪽':'오른쪽'} 카드가 ${cardText(p.hand[idx])}(으)로 바뀌었다`:`${p.name}: ${S.name}! (카드 한 장이 몰래 바뀌었다…)`,true);
+  log(S.instant&&S.note?`${p.human?'나':p.name}: ${S.name}! ${S.note}`:k==='dead'?`${p.human?'나':p.name}: ${S.name}! 바닥 카드 한 장이 저승으로 뒤집혔다`:k==='forge'&&p.human?`나: 단조! ${idx===0?'왼쪽':'오른쪽'} 카드가 ${p.drunk?'???':cardText(p.hand[idx])}(으)로 벼려졌다`:k==='morph'&&p.human?`나: 변신! ${idx===0?'왼쪽':'오른쪽'} 카드가 만능 카드가 되었다`:k==='charm'?`${p.name}: ${S.name}! ${p.human?ENEMIES[level].name+'이(가)':'나는'} 매혹되었다 (이번 판 레이즈·폴드 불가)`:k==='spear'?`${p.name}: ${S.name}! ${idx+1}번째 바닥 카드가 부서지고 ${P[0].drunk?'???':cardText(board[idx])}(이)가 떨어졌다`:k==='swap'?`${p.name==='나'?'나':p.name}: ${S.name}! 바닥 카드 → ${board.map(cardText).join(' ')}`:p.human?`나: ${S.name}! ${idx===0?'왼쪽':'오른쪽'} 카드가 ${p.drunk?'???':cardText(p.hand[idx])}(으)로 바뀌었다`:`${p.name}: ${S.name}! (카드 한 장이 몰래 바뀌었다…)`,true);
   if(!p.human){p.last=k==='charm'&&ENEMIES[level].lines.charm?ENEMIES[level].lines.charm:S.name+'!';const d=$('dim');d.classList.remove('on','red','pink','blue','gold','purple','dark');void d.offsetWidth;d.classList.add('on');if(k==='spear')d.classList.add('red');if(k==='charm')d.classList.add('pink');if(S.fxc)d.classList.add(S.fxc);const L=ENEMIES[level].lines;if(L['sk_'+k])p.last=L['sk_'+k]}
   if(k==='drunk'&&P[0].drunk)$('scene').classList.add('drunk');
   if(k==='charm')$('scene').classList.add('chm');fx(S.name+'!');render();return true}
@@ -700,7 +701,7 @@ function nextStreet(){
   curBet=0;minRaise=BB;stage++;
   if(stage===1)board.push(deck.pop(),deck.pop(),deck.pop());else if(stage<=3)board.push(deck.pop());
   if(stage>=4)return showdown();
-  log(`[${STAGES[stage]}] ${board.map(cardText).join(' ')}`);
+  log(`[${STAGES[stage]}] ${P[0].drunk?'??? (취해서 카드가 안 보인다)':board.map(cardText).join(' ')}`);
   toAct=nextIdx(dealer,canAct);render();
   if(stage===3&&equipped.includes('swap')&&canSkill(P[0],'swap'))return offerSwap(()=>later(step,350));
   later(step,350);
@@ -719,7 +720,7 @@ function winUncontested(){result={names:[P.find(inHand).name],hand:null,amt:potT
   {const E=ENEMIES[level],me=P[0],a=P[1];if(E.regret&&me.folded&&!a.folded&&me.hand.length===2){const vis=board.filter(c=>!c.hid||c.hidBy!=='ai');if(equityVs(me.hand,a.hand,board,150)>.62){result.say=E.lines.regret;log(`${a.name}: “${E.lines.regret}”`)}}}const w=P.find(inHand),a=potTotal();P.forEach(p=>{p.bet=0});w.chips+=a;w.win=true;log(`${w.name} 승리 +${fmt(a)} (모두 폴드)`,true);endHand()}
 
 function showdown(){
-  stage=4;const live=P.filter(inHand);
+  stage=4;const live=P.filter(inHand);$('scene').classList.remove('drunk');
   // 콜 받지 못한 초과 베팅은 승리가 아니라 반환 (올인 금액이 서로 다를 때)
   {const byT=P.slice().sort((x,y)=>y.total-x.total);const top=byT[0],sec=byT[1]?byT[1].total:0;
    if(top.total>sec){const back=top.total-sec;top.total=sec;top.chips+=back;log(`${top.name}: 콜 받지 못한 ${fmt(back)} 반환`)}}
@@ -769,9 +770,12 @@ function gameOver(win){
   $('ovT').textContent=win?(nx?`${E.lv}단계 클리어!`:'도박의 신 등극!'):'패배';
   let got='';if(win){const nw=eSkills(E).filter(k=>!mySkills.includes(k));nw.forEach(k=>{mySkills.push(k);stolen.add(k)});if(nw.length)got=` ${E.name}의 스킬 ${nw.map(k=>`「${SKILLS[k].name}」`).join(', ')}을(를) 빼앗았다!`}
   $('ovP').textContent=win?`${E.name}: “${E.lines.clear}” · ${handNo}판 만에 승리했어요.${got}`+(nx?'':' 🎉 모든 신을 꺾었어요! 당신이 새로운 도박의 신입니다. 얻은 스킬로 처음부터 다시 도전할 수 있어요.'):`${E.name}: “${E.lines.over}” · ${handNo}판에서 칩을 모두 잃었어요.`;
-  saveGame('stage',win?(nx?level+1:0):level);
-  $('ovB').textContent=win?(nx?`${nx.lv}단계 도전`:'처음부터 다시'):'다시 도전';
-  $('ovB').onclick=()=>{if(win)level=nx?level+1:0;initGame()};
+  if(!win){ // 칩을 모두 잃으면 1단계부터 새로 시작 (스킬·패시브 초기화)
+    $('ovP').textContent+=' 칩을 모두 잃어 1단계 헤르메스부터 다시 시작합니다. 빼앗은 스킬과 패시브도 초기화돼요.';
+    applyMeta({level:0,mySkills:['fate'],stolen:[],passive:null,equipped:[],seenIntro:Object.assign({},seenIntro)});saveGame('stage',0)}
+  else saveGame('stage',nx?level+1:0);
+  $('ovB').textContent=win?(nx?`${nx.lv}단계 도전`:'처음부터 다시'):'1단계부터 다시';
+  $('ovB').onclick=()=>{if(win)level=nx?level+1:0;else level=0;initGame()};
   $('ov').classList.add('on');$('ctrl').innerHTML='';
 }
 
@@ -1170,9 +1174,9 @@ function advance(){if(!dlg)return;
   dlg.i++;if(dlg.i>=dlg.lines.length){const d=dlg.done;dlg=null;$('talk').classList.remove('on');render();d()}else showLine()}
 $('talk').onclick=advance;
 function pickCard(k){const p=P[0],S=SKILLS[k];
-  if(S.target==='board'){$('ctrl').innerHTML=`<div class="wait">「${S.name}」 ${S.desc}. 부술 바닥 카드를 고르세요.</div><div class="row">${board.map((c,i)=>(k==='dead'&&c.hid)||(c.hid&&c.hidBy==='ai')?'':`<button class="btn b-skill" data-i="${i}">${cardText(c)}</button>`).join('')}<button class="btn" id="skX">취소</button></div>`;
+  if(S.target==='board'){$('ctrl').innerHTML=`<div class="wait">「${S.name}」 ${S.desc}. 부술 바닥 카드를 고르세요.</div><div class="row">${board.map((c,i)=>(k==='dead'&&c.hid)||(c.hid&&c.hidBy==='ai')?'':`<button class="btn b-skill" data-i="${i}">${P[0].drunk?(i+1)+'번째 카드':cardText(c)}</button>`).join('')}<button class="btn" id="skX">취소</button></div>`;
     document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{useSkill(p,k,+b.dataset.i);showControls()});$('skX').onclick=showControls;return}
-  $('ctrl').innerHTML=`<div class="wait">「${S.name}」 ${S.desc}. 바꿀 카드를 고르세요.</div><div class="row">${p.hand.map((c,i)=>`<button class="btn b-skill" data-i="${i}">${i===0?'왼쪽':'오른쪽'} ${cardText(c)} 바꾸기</button>`).join('')}<button class="btn" id="skX">취소</button></div>`;
+  $('ctrl').innerHTML=`<div class="wait">「${S.name}」 ${S.desc}. 바꿀 카드를 고르세요.</div><div class="row">${p.hand.map((c,i)=>`<button class="btn b-skill" data-i="${i}">${i===0?'왼쪽':'오른쪽'} ${P[0].drunk?'???':cardText(c)} 바꾸기</button>`).join('')}<button class="btn" id="skX">취소</button></div>`;
   document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{useSkill(p,k,+b.dataset.i);showControls()});
   $('skX').onclick=showControls}
 /* ===== 설명 말풍선(툴팁) ===== */
